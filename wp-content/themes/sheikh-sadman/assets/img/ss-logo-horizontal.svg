@@ -1,0 +1,19 @@
+<svg width="260" height="52" viewBox="0 0 260 52" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheikh Sadman wordmark horizontal">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&amp;display=swap');
+    </style>
+  </defs>
+  <!-- Diamond mark scaled to 52px height -->
+  <g transform="translate(0,0) scale(0.65)">
+    <rect x="8" y="8" width="64" height="64" rx="4" transform="rotate(45 40 40)" fill="#060d1b" stroke="#152035" stroke-width="2"/>
+    <rect x="8" y="8" width="64" height="64" rx="4" transform="rotate(45 40 40)" fill="none" stroke="#00cfff" stroke-width="1.5" stroke-opacity=".35"/>
+    <path d="M 54,22 C 54,10 18,10 18,28 C 18,42 40,44 40,44" fill="none" stroke="#00cfff" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 40,44 C 40,44 62,46 62,58 C 62,70 24,72 24,64" fill="none" stroke="#6c63ff" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <!-- Separator -->
+  <line x1="60" y1="8" x2="60" y2="44" stroke="#00cfff" stroke-width="1" stroke-opacity=".25"/>
+  <!-- Wordmark -->
+  <text x="72" y="20" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="10" font-weight="300" fill="#2a4a6a" letter-spacing="4">SHEIKH</text>
+  <text x="72" y="44" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="1">SADMAN</text>
+</svg>

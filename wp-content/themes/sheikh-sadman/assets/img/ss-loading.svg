@@ -1,0 +1,90 @@
+<svg width="400" height="500" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheikh Sadman — Loading">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&amp;family=Fira+Code:wght@400&amp;display=swap');
+    </style>
+    <radialGradient id="glw" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00cfff" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#060d1b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Full page dark background -->
+  <rect width="400" height="500" fill="#060d1b"/>
+
+  <!-- Radial glow behind mark -->
+  <ellipse cx="200" cy="200" rx="140" ry="140" fill="url(#glw)"/>
+
+  <!-- Outermost breath ring -->
+  <circle cx="200" cy="200" r="100" fill="none" stroke="#00cfff" stroke-width="0.5" stroke-opacity="0.08">
+    <animate attributeName="r" values="96;106;96" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="0.08;0.03;0.08" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Second breath ring -->
+  <circle cx="200" cy="200" r="82" fill="none" stroke="#6c63ff" stroke-width="0.5" stroke-opacity="0.12">
+    <animate attributeName="r" values="78;88;78" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="0.12;0.04;0.12" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Rotating dashed orbit ring -->
+  <circle cx="200" cy="200" r="72" fill="none" stroke="#00cfff" stroke-width="1" stroke-dasharray="5 9" stroke-opacity="0.35" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Rotating leading dot on orbit -->
+  <circle cx="272" cy="200" r="4" fill="#00cfff" opacity="0.9">
+    <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="5s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Trailing dot (180 degrees behind) -->
+  <circle cx="128" cy="200" r="2" fill="#6c63ff" opacity="0.5">
+    <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Diamond S mark — centred at 200,200 in 80×80 space -->
+  <g transform="translate(160,160)">
+    <rect x="8" y="8" width="64" height="64" rx="4" transform="rotate(45 40 40)" fill="#060d1b" stroke="#152035" stroke-width="1.5"/>
+    <rect x="8" y="8" width="64" height="64" rx="4" transform="rotate(45 40 40)" fill="none" stroke="#00cfff" stroke-width="1" stroke-opacity="0.35"/>
+    <path d="M 54,22 C 54,10 18,10 18,28 C 18,42 40,44 40,44" fill="none" stroke="#00cfff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 40,44 C 40,44 62,46 62,58 C 62,70 24,72 24,64" fill="none" stroke="#6c63ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Mark pulse -->
+  <g transform="translate(160,160)" opacity="0">
+    <animate attributeName="opacity" values="0;0.15;0" dur="2.5s" repeatCount="indefinite"/>
+    <rect x="4" y="4" width="72" height="72" rx="5" transform="rotate(45 40 40)" fill="none" stroke="#00cfff" stroke-width="3"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="200" y="316" text-anchor="middle"
+    font-family="'Space Grotesk', sans-serif"
+    font-size="10" font-weight="300"
+    fill="#1e3a55" letter-spacing="5">SHEIKH</text>
+
+  <text x="200" y="352" text-anchor="middle"
+    font-family="'Space Grotesk', sans-serif"
+    font-size="34" font-weight="700"
+    fill="#ffffff" letter-spacing="2">SADMAN</text>
+
+  <!-- Cyan rule -->
+  <rect x="178" y="359" width="44" height="2" rx="1" fill="#00cfff"/>
+
+  <!-- Tagline -->
+  <text x="200" y="382" text-anchor="middle"
+    font-family="'Fira Code', monospace"
+    font-size="10" fill="#1e3a55" letter-spacing="2">wordpress developer</text>
+
+  <!-- Loading dots -->
+  <circle cx="188" cy="425" r="3.5" fill="#00cfff" opacity="0.2">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="1.4s" begin="0s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="3;4.5;3" dur="1.4s" begin="0s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="200" cy="425" r="3.5" fill="#00cfff" opacity="0.2">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="1.4s" begin="0.35s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="3;4.5;3" dur="1.4s" begin="0.35s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="212" cy="425" r="3.5" fill="#00cfff" opacity="0.2">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="1.4s" begin="0.7s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="3;4.5;3" dur="1.4s" begin="0.7s" repeatCount="indefinite"/>
+  </circle>
+</svg>
