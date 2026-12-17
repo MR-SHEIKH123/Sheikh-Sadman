@@ -96,20 +96,22 @@
 
   <main id="main" tabindex="-1">
 
-    <!-- ================= Direct links ================= -->
-    <section class="section" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="section-head reveal">
-                    <div>
-            <p class="kicker">GET IN TOUCH</p>
-            <h1 id="contact-heading">Contact</h1>
-          </div>
-          <p class="section-sub">Send a message, or use the direct links.</p>
+    <!-- ================= Contact: direct channels + form ================= -->
+  <section class="section" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">GET IN TOUCH</p>
+          <h1 id="contact-heading">Contact</h1>
         </div>
-        <div class="reveal stack">
-          <p>I usually reply within 24 hours. These are the direct ways to reach me.</p>
+        <p class="section-sub">Send a message, or use the direct links.</p>
+      </div>
 
-          <ul class="item-list">
+      <div class="contact-grid reveal">
+        <div class="contact-channels">
+          <h2 class="panel-title" id="channels-heading">Direct channels</h2>
+          <p class="panel-sub">I usually reply within 24 hours.</p>
+          <ul class="contact-cards">
             <!-- ITEM START: contact link -->
             <!-- TODO: confirm hello@sadman.dev with the owner before shipping -->
             <li>
@@ -149,7 +151,7 @@
 
             <!-- ITEM START: contact link -->
             <li>
-              <a class="contact-link" href="https://wa.me/8801674883727">
+              <a class="contact-link contact-link--hl" href="https://wa.me/8801674883727">
                 <span class="contact-link__label">WhatsApp</span>
                 <span class="contact-link__value">Direct message <span aria-hidden="true">&rarr;</span></span>
               </a>
@@ -157,21 +159,10 @@
             <!-- ITEM END -->
           </ul>
         </div>
-      </div>
-    </section>
 
-    <!-- ================= Form ================= -->
-    <section class="section section--alt" aria-labelledby="form-heading">
-      <div class="container">
-        <div class="section-head reveal">
-                    <div>
-            <p class="kicker">THE FORM</p>
-            <h2 class="section-title" id="form-heading">Send a message</h2>
-          </div>
-          <p class="section-sub">Name, email, message &mdash; all three required.</p>
-        </div>
-        <div class="reveal">
-          <!-- With JS off this posts straight to the endpoint like any HTML form. -->
+        <div class="contact-panel">
+          <h2 class="panel-title" id="form-heading">Send a message</h2>
+          <p class="panel-sub">Name, email, message &mdash; all three required.</p>
           <form class="contact-form" action="https://TODO-FORM-ENDPOINT" method="post" data-contact-form>
             <!-- Honeypot: real people leave this empty. Bots that fill it are ignored. -->
             <div class="vh" aria-hidden="true">
@@ -198,7 +189,8 @@
           <p class="form-fallback">Prefer email? Write to <a href="mailto:hello@sadman.dev">hello@sadman.dev</a> directly.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
   </main>
 
@@ -226,7 +218,7 @@
           <text x="72" y="44" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="1">SADMAN</text>
         </svg>
       </a>
-        <span class="footer-status"><span class="pulse-dot" aria-hidden="true"></span>Available for new projects</span>
+        <span class="footer-status footer-status--busy"><span class="pulse-dot" aria-hidden="true"></span>Not available for new projects</span>
       </div>
       <nav aria-label="Footer">
         <ul>
