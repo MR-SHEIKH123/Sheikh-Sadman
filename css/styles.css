@@ -948,8 +948,7 @@ a.shot:hover {
 /* Contact: whole-row links, then the form. */
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: var(--sp-7);
+  gap: var(--sp-6);
   align-items: start;
 }
 
@@ -968,9 +967,9 @@ a.shot:hover {
 }
 
 .contact-cards {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--sp-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1030,9 +1029,6 @@ a.shot:hover {
 }
 .contact-panel .contact-form { margin-top: var(--sp-1); }
 
-@media (max-width: 860px) {
-  .contact-grid { grid-template-columns: 1fr; }
-}
 @media (max-width: 560px) {
   .contact-panel { padding: var(--sp-5); }
   .contact-panel .btn { width: 100%; }
@@ -1686,50 +1682,6 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 }
 
 /* ==========================================================================
-   Custom cursor — ring + dot follow the native pointer; the native cursor
-   is never hidden. Fine pointers only (JS injects, coarse never sees it).
-   (ported from #cursor-ring/#cursor-dot; grow/shrink via scale, not size)
-   ========================================================================== */
-
-#cursor-ring,
-#cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 99999;
-  opacity: 0;
-  will-change: transform;
-}
-#cursor-ring { width: 38px; height: 38px; }
-#cursor-ring::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid rgba(0, 207, 255, 0.55);
-  border-radius: 50%;
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-#cursor-ring.grow::before { transform: scale(1.42); opacity: 0.9; }
-#cursor-ring.shrink::before { transform: scale(0.63); }
-#cursor-ring.cursor-hidden,
-#cursor-dot.cursor-hidden { opacity: 0; }
-#cursor-ring { transition: opacity 0.25s ease; }
-#cursor-dot {
-  width: 5px;
-  height: 5px;
-  background: var(--cyan);
-  border-radius: 50%;
-  transition: opacity 0.25s ease;
-}
-#cursor-ring.is-on,
-#cursor-dot.is-on { opacity: 1; }
-
-@media (pointer: coarse) {
-  #cursor-ring, #cursor-dot { display: none; }
-}
-
-/* ==========================================================================
    Intro loader — ≤700ms, once per session, pointer-events: none so it can
    never block content; only shown when the head script opts in.
    ========================================================================== */
@@ -1843,6 +1795,12 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
    Responsive additions for the ported pieces
    ========================================================================== */
 
+@media (max-width: 1100px) {
+  .badge-float.b1 { left: -16px; }
+  .badge-float.b2 { right: -16px; }
+  .badge-float.b3 { left: -24px; }
+}
+
 @media (max-width: 860px) {
   .hero { padding: 96px 0 64px; min-height: auto; }
   .badge-float.b1 { left: -8px; }
@@ -1869,8 +1827,6 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 
   .loader,
   .show-loader .loader,
-  #cursor-ring,
-  #cursor-dot,
   #scroll-progress-track,
   #scroll-progress,
   .stats,
@@ -1895,7 +1851,7 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .loader, .show-loader .loader { display: none !important; }
-  #cursor-ring, #cursor-dot, .e404-canvas { display: none !important; }
+  .e404-canvas { display: none !important; }
 
   .e404-digit::before,
   .e404-digit::after { display: none; }

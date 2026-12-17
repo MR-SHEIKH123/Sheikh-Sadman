@@ -99,7 +99,7 @@
           <p class="kicker">GET IN TOUCH</p>
           <h1 id="contact-heading">Contact</h1>
         </div>
-        <p class="section-sub">Send a message, or use the direct links.</p>
+        <p class="section-sub">The direct ways to reach me.</p>
       </div>
 
       <div class="contact-grid reveal">
@@ -155,7 +155,11 @@
           </ul>
         </div>
 
-        <div class="contact-panel">
+        <!-- TODO: no form endpoint yet — the panel is hidden per the
+             missing-content rule. Give <form> a real action (Formspree,
+             Web3Forms, a serverless function …) and delete the hidden
+             attribute to restore it. -->
+        <div class="contact-panel" hidden>
           <h2 class="panel-title" id="form-heading">Send a message</h2>
           <p class="panel-sub">Name, email, message &mdash; all three required.</p>
           <form class="contact-form" action="https://TODO-FORM-ENDPOINT" method="post" data-contact-form>
