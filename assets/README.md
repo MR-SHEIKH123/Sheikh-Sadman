@@ -23,6 +23,8 @@ This site is published at `https://sheikh-sadman.vercel.app`.
 | `assets/brand/favicon.svg` | Icon in the browser tab | any size (SVG) | real |
 | `assets/brand/icon-512.svg` | Square icon used when the site is shared | 512 × 512 | real |
 | `assets/brand/logo-horizontal.svg` | Source file for the site logo (pages carry their own inline copy; this file is not linked) | any size (SVG) | real (source only) |
+| `assets/brand/og.png` | Image shown when the site is shared (og:image on every page) | 1200 × 630 | real — built from the brand mark |
+| `assets/brand/apple-touch-icon.png` | Icon iOS adds to the home screen | 512 × 512 | real — built from the brand mark |
 | `assets/profile/portrait.jpg` | Photo of Sheikh Sadman (Home + About) | 900 × 1220 (3:4) | real — but the current file is 720 × 720; replace it with the 900 × 1220 photo |
 | `assets/tech/python.svg` | Python logo chip floating by the Home portrait | any size (SVG) | real — Devicon mark (CC BY 4.0), recoloured |
 | `assets/tech/java.svg` | Java logo chip floating by the Home portrait | any size (SVG) | real — Devicon mark (CC BY 4.0), recoloured |

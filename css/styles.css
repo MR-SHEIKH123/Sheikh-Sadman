@@ -623,6 +623,7 @@ a.card:hover::before { opacity: 1; }
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding: 120px 0 80px;
@@ -1128,6 +1129,7 @@ a.shot:hover {
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1534,7 +1536,7 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; gap: var(--sp-6); }
-  .hero__media { max-width: 22rem; }
+  .hero__media { order: -1; max-width: 22rem; margin-inline: auto; }
   .snapshot { grid-template-columns: 1fr; }
   .cert-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1842,7 +1844,7 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
    ========================================================================== */
 
 @media (max-width: 860px) {
-  .hero { padding: 96px 0 64px; }
+  .hero { padding: 96px 0 64px; min-height: auto; }
   .badge-float.b1 { left: -8px; }
   .badge-float.b2 { right: -8px; }
   .badge-float.b3 { left: -8px; bottom: 24px; }
@@ -1911,3 +1913,13 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 /* Busy state — the owner is not taking new projects: honest, calm, no pulse. */
 .footer-status--busy .pulse-dot { background: var(--t3); animation: none; }
 .footer-status--busy .pulse-dot::after { display: none; }
+
+/* Forced colors (Windows High Contrast): clip-text gradients render invisible
+   there — fall back to the system text colour. */
+@media (forced-colors: active) {
+  #hero-heading {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
+}
