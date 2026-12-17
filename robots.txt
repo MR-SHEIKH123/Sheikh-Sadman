@@ -1,0 +1,10 @@
+# Robots rules — Sheikh Sadman portfolio
+# Everything real is indexable. Sample project pages are marked with
+# meta noindex in the HTML itself, so crawlers skip them even though
+# they exist in the file tree (replace them with real projects and
+# drop the noindex).
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://sheikh-sadman.vercel.app/sitemap.xml

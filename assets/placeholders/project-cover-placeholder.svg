@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Project cover placeholder">
+  <!-- 16:9 placeholder shown until the owner supplies a real project cover. -->
+  <rect width="1600" height="900" fill="#0f1e35"/>
+  <rect x="24" y="24" width="1552" height="852" rx="10" fill="none" stroke="#1a3050" stroke-width="2"/>
+  <g transform="translate(740 330) scale(1.9)">
+    <rect x="8" y="8" width="64" height="64" rx="4" transform="rotate(45 40 40)" fill="#0a1525" stroke="#1a3050" stroke-width="1.5"/>
+    <path d="M 54,22 C 54,10 18,10 18,28 C 18,42 40,44 40,44" fill="none" stroke="#6f8aab" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 40,44 C 40,44 62,46 62,58 C 62,70 24,72 24,64" fill="none" stroke="#8fa8c7" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <text x="800" y="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" letter-spacing="6" fill="#6f8aab">PROJECT COVER</text>
+  <text x="800" y="640" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="4" fill="#6f8aab" opacity="0.75">PLACEHOLDER</text>
+</svg>

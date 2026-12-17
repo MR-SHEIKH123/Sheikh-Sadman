@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    PROJECT PAGE TEMPLATE — copy to projects/<slug>.html and fill the slots:
+      TODO-TITLE, TODO-SUMMARY, TODO-DESC, TODO-SLUG, TODO-CATEGORY,
+      TODO-YEAR, TODO-ROLE, TODO-TOOLS, TODO-COVER-ALT,
+      TODO-OVERVIEW, TODO-DID, TODO-RESULT,
+      TODO-SHOT1-ALT/CAP, TODO-SHOT2-ALT/CAP,
+      TODO-PREV-*/TODO-NEXT-* (delete the link that has no target),
+      canonical + og:url + JSON-LD url -> https://sheikh-sadman.vercel.app/projects/<slug>.html
+    For sample pages: add data-sample to the project-head section (draws the
+    Sample tag) and keep the noindex meta. All internal URLs are root-relative
+    (start with /), so the header and footer match every other page byte for
+    byte — no ../ prefixes anywhere.
+  -->
+  <title>TODO-TITLE — Sheikh Sadman</title>
+  <meta name="description" content="TODO-DESC">
+  <!-- Sample pages only: REMOVE WHEN REAL -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://sheikh-sadman.vercel.app/projects/TODO-SLUG.html">
+  <meta name="theme-color" content="#060d1b">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sheikh Sadman">
+  <meta property="og:title" content="TODO-TITLE — Sheikh Sadman">
+  <meta property="og:description" content="TODO-DESC">
+  <meta property="og:url" content="https://sheikh-sadman.vercel.app/projects/TODO-SLUG.html">
+  <!-- TODO: swap for a 1200x630 PNG when one exists; SVG is not well supported by scrapers -->
+  <meta property="og:image" content="https://sheikh-sadman.vercel.app/assets/brand/icon-512.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TODO-TITLE — Sheikh Sadman">
+  <meta name="twitter:description" content="TODO-DESC">
+
+  <!-- Icons -->
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/icon-512.svg">
+
+  <!-- Fonts: Space Grotesk for headings, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+  <link rel="stylesheet" href="/css/styles.css">
+  <!-- Marks JS as available so progressive enhancements (nav toggle, reveal)
+       can engage; without it everything stays visible by default. -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- JSON-LD: real profiles only. Email omitted until the owner confirms it. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sheikh Sadman",
+    "url": "https://sheikh-sadman.vercel.app/projects/TODO-SLUG.html",
+    "sameAs": [
+      "https://www.linkedin.com/in/sheikh-sadman-817965354/",
+      "https://github.com/MRLORD451"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+                <svg class="brand__img" width="260" height="52" viewBox="0 0 260 52" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheikh Sadman">
+          <defs>
+            <style type="text/css">
+              @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&display=swap');
+            </style>
+          </defs>
+          <!-- Diamond mark scaled to 52px height -->
+          <g transform="translate(0,0) scale(0.65)">
+            <rect x="8" y="8" width="64" height="64" rx="4" transform="rotate(45 40 40)" fill="#060d1b" stroke="#152035" stroke-width="2"/>
+            <rect x="8" y="8" width="64" height="64" rx="4" transform="rotate(45 40 40)" fill="none" stroke="#00cfff" stroke-width="1.5" stroke-opacity=".35"/>
+            <path d="M 54,22 C 54,10 18,10 18,28 C 18,42 40,44 40,44" fill="none" stroke="#00cfff" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 40,44 C 40,44 62,46 62,58 C 62,70 24,72 24,64" fill="none" stroke="#6c63ff" stroke-width="9" stroke-linecap="round"/>
+          </g>
+          <!-- Separator -->
+          <line x1="60" y1="8" x2="60" y2="44" stroke="#00cfff" stroke-width="1" stroke-opacity=".25"/>
+          <!-- Wordmark -->
+          <text x="72" y="20" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="10" font-weight="300" fill="#2a4a6a" letter-spacing="4">SHEIKH</text>
+          <text x="72" y="44" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="1">SADMAN</text>
+        </svg>
+      </a>
+      <button class="nav-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon-menu" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        <span class="vh">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <!-- Set aria-current="page" on this page's link; the rest stay identical. -->
+          <li><a href="/projects.html" aria-current="page">Projects</a></li>
+          <li><a href="/education.html">Education</a></li>
+          <li><a href="/courses.html">Courses</a></li>
+          <li><a href="/certificates.html">Certificates</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ================= Title, summary, meta, cover ================= -->
+    <section class="section project-head" aria-labelledby="project-title">
+      <div class="container">
+        <!-- REAL CONTENT GOES HERE (title and summary) -->
+        <h1 id="project-title">TODO-TITLE</h1>
+        <p class="project-summary">TODO-SUMMARY</p>
+
+        <div class="meta-strip">
+          <!-- REAL CONTENT GOES HERE (meta strip) -->
+          <div><span class="kicker">Category</span><span class="meta-strip__value">TODO-CATEGORY</span></div>
+          <div><span class="kicker">Year</span><span class="meta-strip__value">TODO-YEAR</span></div>
+          <div><span class="kicker">Role</span><span class="meta-strip__value">TODO-ROLE</span></div>
+          <div><span class="kicker">Tools</span><span class="meta-strip__value">TODO-TOOLS</span></div>
+        </div>
+
+        <div class="project-cover">
+          <img src="/assets/projects/TODO-SLUG/cover.jpg" alt="TODO-COVER-ALT" width="1600" height="900">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Overview ================= -->
+    <section class="section" aria-labelledby="overview-heading">
+      <div class="container">
+        <div class="section-head reveal">
+                    <div>
+            <p class="kicker">THE BRIEF</p>
+            <h2 class="section-title" id="overview-heading">Overview</h2>
+          </div>
+        </div>
+        <!-- REAL CONTENT GOES HERE -->
+        <div class="reveal">
+          <p>TODO-OVERVIEW</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= What I did ================= -->
+    <section class="section section--alt" aria-labelledby="did-heading">
+      <div class="container">
+        <div class="section-head reveal">
+                    <div>
+            <p class="kicker">THE WORK</p>
+            <h2 class="section-title" id="did-heading">What I did</h2>
+          </div>
+        </div>
+        <!-- REAL CONTENT GOES HERE -->
+        <div class="reveal">
+          <ul>
+            TODO-DID
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Result ================= -->
+    <section class="section" aria-labelledby="result-heading">
+      <div class="container">
+        <div class="section-head reveal">
+                    <div>
+            <p class="kicker">WHAT CAME OUT</p>
+            <h2 class="section-title" id="result-heading">Result</h2>
+          </div>
+        </div>
+        <!-- REAL CONTENT GOES HERE -->
+        <div class="reveal">
+          <p>TODO-RESULT</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Screenshots ================= -->
+    <section class="section section--alt" aria-labelledby="screenshots-heading">
+      <div class="container">
+        <div class="section-head reveal">
+                    <div>
+            <p class="kicker">PAGES</p>
+            <h2 class="section-title" id="screenshots-heading">Screenshots</h2>
+          </div>
+        </div>
+        <!-- REAL CONTENT GOES HERE (two or three images; copy an ITEM block for a third) -->
+        <div class="card-grid reveal">
+          <!-- ITEM START: screenshot -->
+          <a class="shot" data-lightbox href="/assets/projects/TODO-SLUG/shot-1.jpg" data-lightbox-caption="TODO-SHOT1-CAP">
+            <img src="/assets/projects/TODO-SLUG/shot-1.jpg" alt="TODO-SHOT1-ALT" width="1600" height="1000" loading="lazy">
+          </a>
+          <!-- ITEM END -->
+          <!-- ITEM START: screenshot -->
+          <a class="shot" data-lightbox href="/assets/projects/TODO-SLUG/shot-2.jpg" data-lightbox-caption="TODO-SHOT2-CAP">
+            <img src="/assets/projects/TODO-SLUG/shot-2.jpg" alt="TODO-SHOT2-ALT" width="1600" height="1000" loading="lazy">
+          </a>
+          <!-- ITEM END -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO LINK
+    Uncomment when a saved copy exists at demo/<slug>/index.html.
+    <section class="section" aria-labelledby="demo-heading">
+      <div class="container">
+        <div class="section-head reveal">
+                    <div>
+            <p class="kicker">SAVED COPY</p>
+            <h2 class="section-title" id="demo-heading">Static demo</h2>
+          </div>
+        </div>
+        <p>A saved copy of the original site, kept online so it can be looked at after the real site changes.</p>
+        <p><a class="link-more" href="/demo/TODO-SLUG/index.html">Open the static demo <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </section>
+    END DEMO LINK -->
+
+    <!-- ORIGINAL SITE
+    Uncomment when the real URL is known. External link: target="_blank" rel="noopener noreferrer".
+    <section class="section" aria-labelledby="original-heading">
+      <div class="container">
+        <div class="section-head reveal">
+                    <div>
+            <p class="kicker">THE ORIGINAL</p>
+            <h2 class="section-title" id="original-heading">Original site</h2>
+          </div>
+        </div>
+        <p>The site as it was originally published.</p>
+        <p><a class="link-more" href="TODO-ORIGINAL-URL" target="_blank" rel="noopener noreferrer">Visit the original site <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </section>
+    END ORIGINAL SITE -->
+
+    <!-- ================= Previous / next ================= -->
+    <section class="section" aria-label="More projects">
+      <div class="container">
+        <nav class="project-nav" aria-label="Project">
+          <a class="link-more" href="TODO-PREV-HREF">&larr; Previous: TODO-PREV-LABEL</a>
+          <a class="link-more" href="TODO-NEXT-HREF">Next: TODO-NEXT-LABEL &rarr;</a>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/">
+                <svg class="brand__img" width="260" height="52" viewBox="0 0 260 52" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheikh Sadman">
+          <defs>
+            <style type="text/css">
+              @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&display=swap');
+            </style>
+          </defs>
+          <!-- Diamond mark scaled to 52px height -->
+          <g transform="translate(0,0) scale(0.65)">
+            <rect x="8" y="8" width="64" height="64" rx="4" transform="rotate(45 40 40)" fill="#060d1b" stroke="#152035" stroke-width="2"/>
+            <rect x="8" y="8" width="64" height="64" rx="4" transform="rotate(45 40 40)" fill="none" stroke="#00cfff" stroke-width="1.5" stroke-opacity=".35"/>
+            <path d="M 54,22 C 54,10 18,10 18,28 C 18,42 40,44 40,44" fill="none" stroke="#00cfff" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 40,44 C 40,44 62,46 62,58 C 62,70 24,72 24,64" fill="none" stroke="#6c63ff" stroke-width="9" stroke-linecap="round"/>
+          </g>
+          <!-- Separator -->
+          <line x1="60" y1="8" x2="60" y2="44" stroke="#00cfff" stroke-width="1" stroke-opacity=".25"/>
+          <!-- Wordmark -->
+          <text x="72" y="20" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="10" font-weight="300" fill="#2a4a6a" letter-spacing="4">SHEIKH</text>
+          <text x="72" y="44" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="1">SADMAN</text>
+        </svg>
+      </a>
+      <nav aria-label="Footer">
+        <ul>
+          <!-- Same list as the header; keep them in sync. -->
+          <li><a href="/projects.html" aria-current="page">Projects</a></li>
+          <li><a href="/education.html">Education</a></li>
+          <li><a href="/courses.html">Courses</a></li>
+          <li><a href="/certificates.html">Certificates</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <ul class="socials">
+        <li>
+          <a href="https://www.linkedin.com/in/sheikh-sadman-817965354/" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/MRLORD451" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+        </li>
+        <!-- TODO: confirm hello@sadman.dev with the owner before shipping -->
+        <li>
+          <a href="mailto:hello@sadman.dev" aria-label="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg>
+          </a>
+        </li>
+      </ul>
+      <p class="copyright">&copy; 2026 Sheikh Sadman</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox dialog: opened by a[data-lightbox]; without JS the links open the image itself. -->
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Screenshot viewer">
+    <div class="lightbox__bar">
+      <button type="button" class="lightbox__close" data-lightbox-close>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        <span class="vh">Close</span>
+      </button>
+    </div>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="/assets/projects/TODO-SLUG/shot-1.jpg" alt="" width="1600" height="1000">
+      <figcaption class="lightbox__caption">
+        <span data-lightbox-text></span>
+      </figcaption>
+    </figure>
+  </dialog>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
