@@ -616,12 +616,9 @@ a.card:hover { background: var(--lift); border-color: color-mix(in srgb, var(--b
   border: 1px solid var(--bdr);
   border-radius: var(--r-md);
 }
-/* TODO: portrait not supplied at 900x1220 yet — when it arrives, replace
-   assets/brand/portrait.jpg, update the width/height attrs on both pages,
-   and switch aspect-ratio here to 3 / 4 so the photo shows uncropped. */
 .portrait-tile img {
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: calc(var(--r-md) - 4px);
 }

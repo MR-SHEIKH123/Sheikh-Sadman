@@ -55,8 +55,15 @@ Save the file, then refresh the page in your browser to see the change.
    - Title, issuer, date line, credential ID, the lightbox caption
      (`data-lightbox-caption="…"`), the `alt="…" ` text, and the
      "Back to the course" link (`href="courses.html#course-…"`).
+   - The two image paths: `href` and `src` on the line with
+     `/assets/certificates/…` — both must be
+     `/assets/certificates/<course-slug>.jpg` (same slug as `id="course-…"`).
    - Delete the `TODO` comment lines you have filled in; leave the others.
-4. Link the course to it: in `courses.html`, set the certificate thumbnail's
+4. Put the image in first: save it as
+   `assets/certificates/<course-slug>.jpg` (naming rules in
+   `assets/README.md`). Until you have the real scan, copy any existing
+   dummy `.jpg` and rename it — never point at a file that does not exist.
+5. Link the course to it: in `courses.html`, set the certificate thumbnail's
    `href="certificates.html#cert-…"` on that course.
 
 ## Add an education entry
@@ -71,6 +78,10 @@ Save the file, then refresh the page in your browser to see the change.
    years, result or subjects, uncomment that row and fill in the value.
 5. The image caption under the photo should name the document, e.g.
    "Certificate or transcript — HSC".
+6. The document image lives at `assets/education/<slug>.jpg`, e.g.
+   `assets/education/degree-certificate.jpg` — put the file there first
+   (copy a dummy `.jpg` as a stand-in), then point the block's `href` and
+   `src` at that exact path.
 
 ## Add a project
 
@@ -84,27 +95,39 @@ Save the file, then refresh the page in your browser to see the change.
 3. In the new file, replace every `TODO-…` slot: title, summary, description,
    slug, category, year, role, tools, overview, what you did, result,
    screenshots, and the previous/next links (delete the link that has no
-   target). Everything already has `../` in front of paths — leave that alone.
-4. Real projects: delete `data-sample` from the card, and delete the
+   target). Every path starts with `/` (site root) — leave that alone, and
+   set the four image paths to
+   `/assets/projects/<slug>/cover.jpg`, `shot-1.jpg`, `shot-2.jpg`.
+4. Put the images in first: create `assets/projects/<slug>/` and save
+   `cover.jpg` (1600×900), `shot-1.jpg`, `shot-2.jpg`, `shot-3.jpg`
+   (1600×1000 each). Copy a dummy `.jpg` as a stand-in until the real
+   screenshots exist. Naming rules: `assets/README.md`.
+5. Real projects: delete `data-sample` from the card, and delete the
    `<meta name="robots" content="noindex">` line plus its
    `REMOVE WHEN REAL` comment in the new file.
-5. Point the previous and next projects on the neighbouring pages at the new
+6. Point the previous and next projects on the neighbouring pages at the new
    slug.
 
-## Replace a placeholder image with a real certificate
+## Swap a dummy image for a real one
 
-1. Prepare the file: a photo or scan, longest side **1600 px or less**,
-   under **300 KB**, saved as `.jpg` or `.png`.
-2. Put it in `assets/certificates/` with a lowercase name using hyphens,
-   e.g. `wordpress-development-certificate.jpg`.
-3. Open `certificates.html`, find that certificate's block, and change **two**
-   places to the same new file:
-   - `href="assets/certificates/…"` on the line with `data-lightbox`
-     (this is what opens full size),
-   - `src="assets/certificates/…"` on the `<img>` right below it (the thumbnail).
-4. Project covers and screenshots go in `assets/projects/<slug>/` the same way
-   (change `src` on the card and the cover/screenshot on the project page).
-5. Every image needs `alt="…"` describing what it shows.
+Every image slot has a fixed file name (the full list is the table in
+`assets/README.md`). You never edit HTML to swap an image:
+
+1. Prepare the real file: a photo or scan, longest side **1600 px or less**,
+   under **300 KB**, saved as `.jpg` (lowercase name, hyphens, no spaces).
+2. Overwrite the dummy with the same name — same folder, same file name.
+   Example: the real WordPress certificate replaces
+   `assets/certificates/wordpress-development.jpg`.
+3. In the HTML, find that item and delete `data-sample` from its opening tag
+   (see "Remove the Sample tag" below) so the Sample badge disappears.
+4. Update the **Status** column for that file in `assets/README.md`
+   (`dummy` → `real`).
+5. Check the `alt="…"` text still describes the new image, and refresh the
+   page — nothing else changes.
+
+Covers and screenshots work identically: overwrite
+`assets/projects/<slug>/cover.jpg` or `shot-1.jpg`, delete `data-sample`
+from the project card, update the status table.
 
 ## Remove the Sample tag
 
@@ -124,7 +147,6 @@ in a simple editor: open files one by one and use Ctrl+F / Cmd+F):
 | `data-sample` | Placeholder content still labelled as sample | Delete the attribute on anything that is now real |
 | `TODO` | A fact or value nobody has confirmed yet | Fill it in, or delete the commented-out block if it will never apply |
 | `NEW_FOCUS` | The undecided new direction (shown literally on purpose) | Replace every occurrence with the real direction |
-| `TODO-DOMAIN` | The domain placeholder in links and SEO tags | Replace with the real domain, e.g. `https://sadman.dev` |
 | `REMOVE WHEN REAL` | Sample pages are hidden from search engines on purpose | Delete the `noindex` line and the comment once the page is real |
 | `hello@sadman.dev` | Email address not yet confirmed | Confirm it, or replace it everywhere |
 
