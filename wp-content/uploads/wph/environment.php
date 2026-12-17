@@ -1,2 +1,0 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
-$environment_variable = '{"theme":{"folder_name":"astra","mapped_name":"dummy"},"allowed_paths":["C:\/xampp\/htdocs\/sheikh-sadman\/wp-content\/themes"],"cache_path":"C:\/xampp\/htdocs\/sheikh-sadman\/wp-content\/cache\/wph\/","wordpress_directory":"","site_relative_path":"\/sheikh-sadman\/"}'; ?>
