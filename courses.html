@@ -27,12 +27,12 @@
   <!-- Fonts: Space Grotesk for headings, Inter for body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 
   <link rel="stylesheet" href="/css/styles.css">
   <!-- Marks JS as available so progressive enhancements (nav toggle, reveal)
        can engage; without it everything stays visible by default. -->
-  <script>document.documentElement.classList.add("js");</script>
+  <script>document.documentElement.classList.add("js");(function(){try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("ss-intro"))return;sessionStorage.setItem("ss-intro","1");document.documentElement.classList.add("show-loader");window.setTimeout(function(){document.documentElement.classList.remove("show-loader");},750);}catch(e){}})();</script>
 
   <!-- JSON-LD: real profiles only. Email omitted until the owner confirms it. -->
   <script type="application/ld+json">
@@ -49,6 +49,7 @@
   </script>
 </head>
 <body>
+<div class="loader" aria-hidden="true"><span class="loader__mark"></span><span class="loader__text">// Sheikh Sadman</span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -103,6 +104,7 @@
             <p class="kicker">LEARNING LOG</p>
             <h1 id="courses-heading">Courses</h1>
           </div>
+          <p class="section-sub">Filter by status or topic, or search by name.</p>
         </div>
         <div class="reveal stack">
           <p>A living log of what I&rsquo;m studying, finished and planning.</p>
@@ -113,6 +115,7 @@
                 <p class="kicker">IN PROGRESS</p>
                 <h2 class="section-title">Currently learning</h2>
               </div>
+              <p class="section-sub">What I am working through right now.</p>
             </div>
             <ul class="item-list">
               <!-- ITEM START: course -->
@@ -147,6 +150,7 @@
             <p class="kicker">THE FULL LIST</p>
             <h2 class="section-title" id="all-courses-heading">All courses</h2>
           </div>
+          <p class="section-sub">Everything on the list, completed or not.</p>
         </div>
 
         <!-- Filled by JS from data-status; absent without JS. -->
@@ -334,6 +338,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
+      <div class="footer-brand">
       <a class="brand" href="/">
                 <svg class="brand__img" width="260" height="52" viewBox="0 0 260 52" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheikh Sadman">
           <defs>
@@ -355,6 +360,8 @@
           <text x="72" y="44" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="1">SADMAN</text>
         </svg>
       </a>
+        <span class="footer-status"><span class="pulse-dot" aria-hidden="true"></span>Available for new projects</span>
+      </div>
       <nav aria-label="Footer">
         <ul>
           <!-- Same list as the header; keep them in sync. -->

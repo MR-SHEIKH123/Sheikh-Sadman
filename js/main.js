@@ -1,12 +1,360 @@
 /* ==========================================================================
    Sheikh Sadman portfolio — shared behaviour
    Dependency-free. Every page works with this file missing: the menu stays
-   visible, all items stay visible, and lightbox links open the image itself.
-   Modules: menu, header border, reveal, filter, lightbox.
+   visible, all items stay visible, lightbox links open the image itself,
+   the loader never appears, the cursor and progress bar are never injected,
+   counters show the values written in the HTML, and the role line keeps its
+   first word.
+   Modules: shared rAF loop, scroll progress, custom cursor, reveal
+   (staggered), typewriter, counters, menu, header, filter, status summary,
+   lightbox, contact form, print.
+   Guardrails: one requestAnimationFrame loop for everything that frames;
+   it stops while the tab is hidden; reduced motion skips loader, cursor,
+   typewriter and count-up.
    ========================================================================== */
 
 (function () {
   "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* --- Shared requestAnimationFrame loop ---------------------------------
+     Participants are functions called once per frame; they return true to
+     keep running and false to be removed. The loop pauses entirely while
+     the tab is hidden and resumes on return. Exposed as window.__ssRaf so
+     the 404 canvas can join this same loop. ----------------------------- */
+  var participants = [];
+  var frameId = null;
+  var running = false;
+
+  function frame(ts) {
+    frameId = null;
+    var list = participants.slice();
+    for (var i = 0; i < list.length; i++) {
+      var fn = list[i];
+      if (participants.indexOf(fn) === -1) continue;
+      var keep = fn(ts);
+      if (!keep) {
+        var at = participants.indexOf(fn);
+        if (at > -1) participants.splice(at, 1);
+      }
+    }
+    if (participants.length && !document.hidden) {
+      frameId = window.requestAnimationFrame(frame);
+    } else {
+      running = false;
+    }
+  }
+
+  function startFrames() {
+    if (running || document.hidden || !participants.length) return;
+    running = true;
+    frameId = window.requestAnimationFrame(frame);
+  }
+
+  function stopFrames() {
+    if (frameId) window.cancelAnimationFrame(frameId);
+    frameId = null;
+    running = false;
+  }
+
+  function addFrame(fn) {
+    if (participants.indexOf(fn) === -1) participants.push(fn);
+    startFrames();
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopFrames();
+    else startFrames();
+  });
+
+  window.__ssRaf = { add: addFrame };
+
+  /* --- Easing (ported from the old theme's main.js) ---------------------- */
+  function easeOutQuad(t, b, c, d) {
+    return -c * (t /= d) * (t - 2) + b;
+  }
+
+  /* --- Scroll progress bar (old #scroll-progress; scaleX, transform) ----- */
+  function initProgress() {
+    var track = document.createElement("div");
+    track.id = "scroll-progress-track";
+    track.setAttribute("aria-hidden", "true");
+    var bar = document.createElement("div");
+    bar.id = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(track);
+    document.body.appendChild(bar);
+
+    var dirty = true;
+    function step() {
+      if (dirty) {
+        dirty = false;
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var progress = 0;
+        if (max > 0) {
+          progress = window.scrollY / max;
+          if (progress > 1) progress = 1;
+          if (progress < 0) progress = 0;
+        }
+        bar.style.transform = "scaleX(" + progress + ")";
+      }
+      return dirty;
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        dirty = true;
+        addFrame(step);
+      },
+      { passive: true }
+    );
+    addFrame(step);
+  }
+
+  /* --- Custom cursor: ring lerps, dot is instant, native pointer stays ---
+     Fine pointers only; injected, so coarse pointers and JS-off visitors
+     never see it. The native cursor is never hidden. --------------------- */
+  function initCursor() {
+    if (reduceMotion) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    var ring = document.createElement("div");
+    ring.id = "cursor-ring";
+    ring.setAttribute("aria-hidden", "true");
+    var dot = document.createElement("div");
+    dot.id = "cursor-dot";
+    dot.setAttribute("aria-hidden", "true");
+    document.body.appendChild(ring);
+    document.body.appendChild(dot);
+
+    var mouseX = window.innerWidth / 2;
+    var mouseY = window.innerHeight / 2;
+    var ringX = mouseX;
+    var ringY = mouseY;
+    var seen = false;
+
+    function ringStep() {
+      ringX += (mouseX - ringX) * 0.1;
+      ringY += (mouseY - ringY) * 0.1;
+      ring.style.transform =
+        "translate(" + ringX + "px," + ringY + "px) translate(-50%,-50%)";
+      return true; // persistent while the page is visible
+    }
+
+    document.addEventListener(
+      "mousemove",
+      function (event) {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+        dot.style.transform =
+          "translate(" + mouseX + "px," + mouseY + "px) translate(-50%,-50%)";
+        if (!seen) {
+          seen = true;
+          ring.classList.add("is-on");
+          dot.classList.add("is-on");
+        }
+        addFrame(ringStep);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mouseleave", function () {
+      ring.classList.add("cursor-hidden");
+      dot.classList.add("cursor-hidden");
+    });
+    document.addEventListener("mouseenter", function () {
+      ring.classList.remove("cursor-hidden");
+      dot.classList.remove("cursor-hidden");
+    });
+
+    var growSelector =
+      "a, button, .card, .btn, .filter-btn, input, textarea, select, summary, .shot, .cert-frame, .contact-link";
+    var textSelector = "p, h1, h2, h3, h4, h5, h6, li, span, td, dd, dt";
+    document.addEventListener("mouseover", function (event) {
+      var target = event.target;
+      if (!target || typeof target.closest !== "function") return;
+      if (target.closest(growSelector)) {
+        ring.classList.add("grow");
+        ring.classList.remove("shrink");
+      } else if (target.closest(textSelector)) {
+        ring.classList.add("shrink");
+        ring.classList.remove("grow");
+      } else {
+        ring.classList.remove("grow");
+        ring.classList.remove("shrink");
+      }
+    });
+  }
+
+  /* --- Reveal: fade + 28px rise, 0.65s old easing, staggered 0.08s ------
+     Skipped entirely under reduced motion (CSS pins everything visible). -- */
+  function initReveal() {
+    var items = document.querySelectorAll(".reveal");
+    if (!items.length) return;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+      return;
+    }
+
+    // Stagger: each reveal waits 0.08s more than the reveal before it
+    // among its siblings (ported from the old initReveals).
+    items.forEach(function (el) {
+      var siblings = Array.prototype.filter.call(el.parentNode.children, function (child) {
+        return child.classList && child.classList.contains("reveal");
+      });
+      var index = siblings.indexOf(el);
+      el.style.transitionDelay = index * 0.08 + "s";
+    });
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    items.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
+  /* --- Typewriter on the role line --------------------------------------
+     Markup contract:
+       <p class="hero__role" data-typewriter data-roles="A,B,C">
+         <span class="bracket" data-bracket>[</span>
+         <span class="typed">A</span>
+         <span class="bracket" data-bracket>]</span>
+         <span class="caret" aria-hidden="true">▌</span>
+       </p>
+     The list lives only in data-roles. Roles that already start with "["
+     (e.g. [NEW_FOCUS]) hide the outer brackets. Reduced motion: the static
+     first word stays. Pauses while the tab is hidden. ------------------- */
+  function initTypewriter() {
+    var host = document.querySelector("[data-typewriter]");
+    if (!host || reduceMotion) return;
+    var typed = host.querySelector(".typed");
+    var brackets = host.querySelectorAll("[data-bracket]");
+    if (!typed) return;
+
+    var roles = (host.getAttribute("data-roles") || "Student,Developer,[NEW_FOCUS]")
+      .split(",")
+      .map(function (role) { return role.trim(); })
+      .filter(function (role) { return role.length > 0; });
+    if (roles.length < 2) return;
+
+    var roleIndex = 0;
+    var charIndex = 0;
+    var deleting = false;
+    var timer = null;
+    var paused = false;
+
+    function showBrackets(word) {
+      var own = word.charAt(0) === "[";
+      Array.prototype.forEach.call(brackets, function (bracket) {
+        bracket.hidden = own;
+      });
+    }
+
+    function tick() {
+      if (paused) return;
+      var word = roles[roleIndex];
+      if (!deleting) {
+        if (charIndex === 0) showBrackets(word);
+        charIndex += 1;
+        typed.textContent = word.slice(0, charIndex);
+        if (charIndex === word.length) {
+          deleting = true;
+          timer = window.setTimeout(tick, 1800);
+          return;
+        }
+        timer = window.setTimeout(tick, 65);
+      } else {
+        charIndex -= 1;
+        typed.textContent = word.slice(0, charIndex);
+        if (charIndex === 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          timer = window.setTimeout(tick, 280);
+          return;
+        }
+        timer = window.setTimeout(tick, 35);
+      }
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") {
+        paused = true;
+        if (timer) {
+          window.clearTimeout(timer);
+          timer = null;
+        }
+      } else if (paused) {
+        paused = false;
+        tick();
+      }
+    });
+
+    tick();
+  }
+
+  /* --- Count-up numbers ---------------------------------------------------
+     Values live in the HTML (final numbers), so JS-off and reduced motion
+     show them as written. With JS they reset to 0 on screen and count up
+     through the shared rAF loop. data-decimals for 5.0-style values. ----- */
+  function initCounters() {
+    var els = document.querySelectorAll(".count[data-target]");
+    if (!els.length || reduceMotion) return;
+
+    function startCount(el) {
+      var target = parseFloat(el.getAttribute("data-target"));
+      if (isNaN(target)) return;
+      var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+      if (target === 0) return; // nothing to count
+      var duration = 2000;
+      var startTime = null;
+      el.textContent = (0).toFixed(decimals);
+
+      function step(ts) {
+        if (startTime === null) startTime = ts;
+        var elapsed = ts - startTime;
+        if (elapsed > duration) elapsed = duration;
+        var value = easeOutQuad(elapsed, 0, target, duration);
+        el.textContent = value.toFixed(decimals);
+        if (elapsed < duration) return true;
+        el.textContent = target.toFixed(decimals);
+        return false;
+      }
+      addFrame(step);
+    }
+
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (el) { startCount(el); });
+      return;
+    }
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            observer.unobserve(entry.target);
+            startCount(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    els.forEach(function (el) { observer.observe(el); });
+  }
 
   /* --- Mobile menu: button[aria-expanded] toggles nav visibility --------- */
   function initMenu() {
@@ -45,58 +393,19 @@
     });
   }
 
-  /* --- Header gains a bottom border once the page scrolls ---------------- */
+  /* --- Header gains a bottom border once the page scrolls ----------------
+     Toggled directly in the scroll listener (cheap class flip) so the
+     shared rAF loop stays the only frame loop on the page. ------------- */
   function initHeader() {
     var header = document.querySelector(".site-header");
     if (!header) return;
 
-    var queued = false;
     function update() {
       header.classList.toggle("is-scrolled", window.scrollY > 4);
-      queued = false;
     }
 
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (!queued) {
-          queued = true;
-          window.requestAnimationFrame(update);
-        }
-      },
-      { passive: true }
-    );
+    window.addEventListener("scroll", update, { passive: true });
     update();
-  }
-
-  /* --- Reveal: fade + 8px rise, once, skipped under reduced motion ------- */
-  function initReveal() {
-    var items = document.querySelectorAll(".reveal");
-    if (!items.length) return;
-
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
-      items.forEach(function (el) {
-        el.classList.add("is-visible");
-      });
-      return;
-    }
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    items.forEach(function (el) {
-      observer.observe(el);
-    });
   }
 
   /* --- Generic filter -----------------------------------------------------
@@ -364,9 +673,13 @@
 
   /* --- Boot --------------------------------------------------------------- */
   function init() {
+    initProgress();
+    initCursor();
     initMenu();
     initHeader();
     initReveal();
+    initTypewriter();
+    initCounters();
     initFilters();
     initStatusSummary();
     initLightbox();

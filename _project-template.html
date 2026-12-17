@@ -42,12 +42,12 @@
   <!-- Fonts: Space Grotesk for headings, Inter for body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 
   <link rel="stylesheet" href="/css/styles.css">
   <!-- Marks JS as available so progressive enhancements (nav toggle, reveal)
        can engage; without it everything stays visible by default. -->
-  <script>document.documentElement.classList.add("js");</script>
+  <script>document.documentElement.classList.add("js");(function(){try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("ss-intro"))return;sessionStorage.setItem("ss-intro","1");document.documentElement.classList.add("show-loader");window.setTimeout(function(){document.documentElement.classList.remove("show-loader");},750);}catch(e){}})();</script>
 
   <!-- JSON-LD: real profiles only. Email omitted until the owner confirms it. -->
   <script type="application/ld+json">
@@ -64,6 +64,7 @@
   </script>
 </head>
 <body>
+<div class="loader" aria-hidden="true"><span class="loader__mark"></span><span class="loader__text">// Sheikh Sadman</span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -139,6 +140,7 @@
             <p class="kicker">THE BRIEF</p>
             <h2 class="section-title" id="overview-heading">Overview</h2>
           </div>
+          <p class="section-sub">What the project needed, in one paragraph.</p>
         </div>
         <!-- REAL CONTENT GOES HERE -->
         <div class="reveal">
@@ -155,6 +157,7 @@
             <p class="kicker">THE WORK</p>
             <h2 class="section-title" id="did-heading">What I did</h2>
           </div>
+          <p class="section-sub">The tools used and the work done.</p>
         </div>
         <!-- REAL CONTENT GOES HERE -->
         <div class="reveal">
@@ -173,6 +176,7 @@
             <p class="kicker">WHAT CAME OUT</p>
             <h2 class="section-title" id="result-heading">Result</h2>
           </div>
+          <p class="section-sub">What the build produced.</p>
         </div>
         <!-- REAL CONTENT GOES HERE -->
         <div class="reveal">
@@ -189,6 +193,7 @@
             <p class="kicker">PAGES</p>
             <h2 class="section-title" id="screenshots-heading">Screenshots</h2>
           </div>
+          <p class="section-sub">Sample screenshots from the project.</p>
         </div>
         <!-- REAL CONTENT GOES HERE (two or three images; copy an ITEM block for a third) -->
         <div class="card-grid reveal">
@@ -215,6 +220,7 @@
             <p class="kicker">SAVED COPY</p>
             <h2 class="section-title" id="demo-heading">Static demo</h2>
           </div>
+          <p class="section-sub">The saved copy of the old site.</p>
         </div>
         <p>A saved copy of the original site, kept online so it can be looked at after the real site changes.</p>
         <p><a class="link-more" href="/demo/TODO-SLUG/index.html">Open the static demo <span aria-hidden="true">&rarr;</span></a></p>
@@ -231,6 +237,7 @@
             <p class="kicker">THE ORIGINAL</p>
             <h2 class="section-title" id="original-heading">Original site</h2>
           </div>
+          <p class="section-sub">The original site, as it was.</p>
         </div>
         <p>The site as it was originally published.</p>
         <p><a class="link-more" href="TODO-ORIGINAL-URL" target="_blank" rel="noopener noreferrer">Visit the original site <span aria-hidden="true">&rarr;</span></a></p>
@@ -252,6 +259,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
+      <div class="footer-brand">
       <a class="brand" href="/">
                 <svg class="brand__img" width="260" height="52" viewBox="0 0 260 52" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheikh Sadman">
           <defs>
@@ -273,6 +281,8 @@
           <text x="72" y="44" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="1">SADMAN</text>
         </svg>
       </a>
+        <span class="footer-status"><span class="pulse-dot" aria-hidden="true"></span>Available for new projects</span>
+      </div>
       <nav aria-label="Footer">
         <ul>
           <!-- Same list as the header; keep them in sync. -->

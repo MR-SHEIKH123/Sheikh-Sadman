@@ -27,12 +27,12 @@
   <!-- Fonts: Space Grotesk for headings, Inter for body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 
   <link rel="stylesheet" href="/css/styles.css">
   <!-- Marks JS as available so progressive enhancements (nav toggle, reveal)
        can engage; without it everything stays visible by default. -->
-  <script>document.documentElement.classList.add("js");</script>
+  <script>document.documentElement.classList.add("js");(function(){try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("ss-intro"))return;sessionStorage.setItem("ss-intro","1");document.documentElement.classList.add("show-loader");window.setTimeout(function(){document.documentElement.classList.remove("show-loader");},750);}catch(e){}})();</script>
 
   <!-- JSON-LD: real profiles only. Email omitted until the owner confirms it. -->
   <script type="application/ld+json">
@@ -49,6 +49,7 @@
   </script>
 </head>
 <body>
+<div class="loader" aria-hidden="true"><span class="loader__mark"></span><span class="loader__text">// Sheikh Sadman</span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -97,10 +98,13 @@
 
     <!-- ================= Hero ================= -->
     <section class="hero" aria-labelledby="hero-heading">
+      <div class="dot-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-glow two" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-content reveal">
           <h1 id="hero-heading">Sheikh Sadman</h1>
-          <div class="hero-rule" aria-hidden="true"></div>
+          <p class="hero__role" data-typewriter data-roles="Student,Developer,[NEW_FOCUS]"><span class="bracket" data-bracket>[</span> <span class="typed">Student</span> <span class="bracket" data-bracket>]</span><span class="caret" aria-hidden="true">&#9612;</span></p>
           <p class="hero__line">Dhaka, [NEW_FOCUS]</p>
           <p class="hero__intro">I built WordPress and front-end sites for clients on Fiverr and Upwork, and for people who found me directly. Now I&rsquo;m studying full-stack development, and this site records what I&rsquo;ve done and what I&rsquo;ve learned.</p>
           <div class="hero__actions">
@@ -111,7 +115,34 @@
         <div class="hero__media reveal">
           <div class="portrait-tile">
             <img src="/assets/profile/portrait.jpg" alt="Sheikh Sadman" width="900" height="1220">
+            <span class="badge-float b1">Node.js</span>
+            <span class="badge-float b2">React</span>
+            <span class="badge-float b3">MySQL</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats band: the courses/certificates cells count the page items
+         that do NOT carry data-sample (courses.html, certificates.html).
+         Bump data-target when an item becomes real. -->
+    <section class="stats" aria-label="Highlights">
+      <div class="stats-strip">
+        <div class="stat-cell reveal">
+          <div class="stat-num"><span class="count" data-target="30">30</span><span class="suffix">+</span></div>
+          <div class="stat-label">Projects completed</div>
+        </div>
+        <div class="stat-cell reveal">
+          <div class="stat-num"><span class="count" data-target="5" data-decimals="1">5.0</span><span class="suffix">&#9733;</span></div>
+          <div class="stat-label">Fiverr rating</div>
+        </div>
+        <div class="stat-cell reveal">
+          <div class="stat-num"><span class="count" data-target="2">2</span></div>
+          <div class="stat-label">Courses</div>
+        </div>
+        <div class="stat-cell reveal">
+          <div class="stat-num"><span class="count" data-target="0">0</span></div>
+          <div class="stat-label">Certificates</div>
         </div>
       </div>
     </section>
@@ -124,6 +155,7 @@
             <p class="kicker">SELECTED WORK</p>
             <h2 class="section-title" id="projects-heading">Selected projects</h2>
           </div>
+          <p class="section-sub">Open any card for the brief, the work and the result.</p>
           <a class="link-more" href="/projects.html">All projects <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="card-grid reveal">
@@ -176,6 +208,7 @@
             <p class="kicker">LEARNING</p>
             <h2 class="section-title" id="learning-heading">Learning snapshot</h2>
           </div>
+          <p class="section-sub">Courses taken so far, with certificates where they exist.</p>
         </div>
         <div class="snapshot reveal">
 
@@ -238,6 +271,7 @@
             <p class="kicker">CERTIFICATES</p>
             <h2 class="section-title" id="certificates-heading">Certificates</h2>
           </div>
+          <p class="section-sub">Issuer and year for every certificate on file.</p>
           <a class="link-more" href="/certificates.html">See all certificates <span aria-hidden="true">&rarr;</span></a>
         </div>
         <ul class="cert-strip reveal">
@@ -289,9 +323,10 @@
     <!-- ================= About teaser ================= -->
     <section class="section section--alt" aria-labelledby="about-heading">
       <div class="container about-teaser reveal">
-                <div>
+                <div class="section-head">
           <p class="kicker">THE SHORT VERSION</p>
           <h2 class="section-title" id="about-heading">About</h2>
+          <p class="section-sub">Who I am, how I got here, and what I&rsquo;m learning now.</p>
         </div>
         <p>I&rsquo;m Sheikh Sadman, a web developer from Dhaka, Bangladesh.</p>
         <p>Most of my paid work has been WordPress &mdash; Elementor, WooCommerce, speed fixes &mdash; for clients on Fiverr and Upwork, plus direct clients.</p>
@@ -305,6 +340,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
+      <div class="footer-brand">
       <a class="brand" href="/" aria-current="page">
                 <svg class="brand__img" width="260" height="52" viewBox="0 0 260 52" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheikh Sadman">
           <defs>
@@ -326,6 +362,8 @@
           <text x="72" y="44" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="1">SADMAN</text>
         </svg>
       </a>
+        <span class="footer-status"><span class="pulse-dot" aria-hidden="true"></span>Available for new projects</span>
+      </div>
       <nav aria-label="Footer">
         <ul>
           <!-- Same list as the header; keep them in sync. -->
