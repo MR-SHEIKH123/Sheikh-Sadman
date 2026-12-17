@@ -1688,11 +1688,21 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
   animation: loaderMark 0.7s var(--ease-spring) both;
 }
 .loader__text {
-  font-family: var(--font-code);
-  font-size: 13px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 700;
   text-transform: uppercase;
-  color: var(--t3);
+  letter-spacing: 0.18em;
+  color: var(--t1);
+}
+.loader__bar {
+  width: 168px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  animation: loaderBar 0.7s var(--ease-out) both;
 }
 @keyframes loaderShow {
   0% { opacity: 0; }
@@ -1704,6 +1714,10 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
   0% { transform: rotate(45deg) scale(0.6); opacity: 0; }
   30% { transform: rotate(45deg) scale(1); opacity: 1; }
   100% { transform: rotate(45deg) scale(1); opacity: 1; }
+}
+@keyframes loaderBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 /* ==========================================================================
