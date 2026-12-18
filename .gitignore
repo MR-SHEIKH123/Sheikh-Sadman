@@ -1,0 +1,19 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Secrets and local tooling — never commit
+.env
+.env.*
+.vercel/
+*.pem
+*.key
+
+# Dependencies and noise
+node_modules/
+__pycache__/
+*.log
