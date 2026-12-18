@@ -525,7 +525,7 @@
     var labels = {
       completed: "completed",
       "in-progress": "in progress",
-      planned: "planned"
+      planned: "coming soon"
     };
     var counts = {};
     items.forEach(function (item) {
@@ -548,6 +548,12 @@
     var status = form.querySelector("[data-form-status]");
     var honeypot = form.querySelector("[data-honeypot]");
     var endpoint = form.getAttribute("action");
+
+    // JS-off submits natively and Web3Forms redirects back with ?sent=1.
+    if (/[?&]sent=1\b/.test(window.location.search)) {
+      show("ok", "Thanks, your message has been sent.", false);
+      window.history.replaceState({}, "", window.location.pathname);
+    }
 
     function show(kind, message, withMailto) {
       if (!status) return;
@@ -598,7 +604,7 @@
         .catch(function () {
           show(
             "error",
-            "That didn’t go through. The form isn’t connected yet, so email me instead:",
+            "That didn’t go through — email me instead:",
             true
           );
         });

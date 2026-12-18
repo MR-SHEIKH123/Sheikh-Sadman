@@ -154,18 +154,17 @@
           </ul>
         </div>
 
-        <!-- TODO: no form endpoint yet — the panel is hidden per the
-             missing-content rule. Give <form> a real action (Formspree,
-             Web3Forms, a serverless function …) and delete the hidden
-             attribute to restore it. -->
-        <div class="contact-panel" hidden>
+        <div class="contact-panel">
           <h2 class="panel-title" id="form-heading">Send a message</h2>
           <p class="panel-sub">Name, email, message &mdash; all three required.</p>
-          <form class="contact-form" action="https://TODO-FORM-ENDPOINT" method="post" data-contact-form>
+          <form class="contact-form" action="https://api.web3forms.com/submit" method="post" data-contact-form>
+            <input type="hidden" name="access_key" value="6153ed2a-d47e-4bda-9163-7e08050ff8ff">
+            <!-- JS-off: Web3Forms redirects back here with ?sent=1 (JS reveals the confirmation). -->
+            <input type="hidden" name="redirect" value="https://sheikh-sadman.vercel.app/contact?sent=1">
             <!-- Honeypot: real people leave this empty. Bots that fill it are ignored. -->
             <div class="vh" aria-hidden="true">
-              <label for="website">Leave this field empty</label>
-              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" data-honeypot>
+              <label for="_honey">Leave this field empty</label>
+              <input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off" data-honeypot>
             </div>
             <div class="field">
               <label for="name">Name</label>
