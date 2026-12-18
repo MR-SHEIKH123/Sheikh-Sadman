@@ -204,7 +204,6 @@ a { color: var(--cyan); text-underline-offset: 0.2em; }
 /* Eyebrow: small uppercase label sitting above a section title. */
 .section-head .kicker {
   display: block;
-  margin-bottom: var(--sp-3);
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 600;
@@ -624,6 +623,7 @@ a.card:hover::before { opacity: 1; }
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding: 120px 0 80px;
@@ -686,6 +686,7 @@ a.card:hover::before { opacity: 1; }
 }
 
 .hero__intro { font-size: var(--fs-lg); color: var(--t2); margin-top: var(--sp-4); }
+.hero-content p + p { margin-top: var(--sp-4); }
 
 .hero__actions {
   display: flex;
@@ -850,7 +851,7 @@ a.shot:hover {
 .course {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--sp-4) var(--sp-5);
   padding-block: var(--sp-5);
   border-bottom: 1px solid var(--bdr);
@@ -871,13 +872,14 @@ a.shot:hover {
 .course__topics { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 
 .course__side {
+  order: -1;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: var(--sp-3);
 }
 
-.course__cert { width: 9.5rem; }
+.course__cert { width: 11rem; }
 
 .course__details { width: 100%; margin-top: var(--sp-2); }
 .course__details summary {
@@ -930,6 +932,7 @@ a.shot:hover {
 @media (max-width: 860px) {
   .edu-record { grid-template-columns: 1fr; }
   .course { grid-template-columns: 1fr; }
+  .course__cert { width: min(100%, 15rem); }
   .course__side {
     flex-direction: row;
     align-items: center;
@@ -943,28 +946,92 @@ a.shot:hover {
    ========================================================================== */
 
 /* Contact: whole-row links, then the form. */
+.contact-grid {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: start;
+}
+
+.panel-title {
+  font-family: var(--font-head);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--t1);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--sp-1);
+}
+.panel-sub {
+  font-size: var(--fs-sm);
+  color: var(--t3);
+  margin-bottom: var(--sp-5);
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .contact-link {
   display: flex;
-  align-items: center;
-  gap: var(--sp-4);
-  min-height: 48px;
-  padding-block: var(--sp-3);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-5);
   color: var(--t1);
   text-decoration: none;
-  border-bottom: 1px solid var(--bdr);
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r-md);
+  transition: transform var(--dur) var(--ease-out);
 }
-.contact-link:hover { background: var(--lift); }
+.contact-link:hover {
+  background: var(--lift);
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--bdr) 60%, var(--cyan));
+}
+.contact-link--hl { border-color: color-mix(in srgb, var(--cyan) 35%, var(--bdr)); }
 
 .contact-link__label {
-  font-family: var(--font-head);
-  font-weight: 600;
+  font-family: var(--font-code);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--t3);
 }
+.contact-link--hl .contact-link__label { color: var(--cyan); }
 
 .contact-link__value {
-  margin-left: auto;
-  color: var(--t2);
-  font-size: var(--fs-sm);
-  text-align: right;
+  color: var(--t1);
+  font-size: var(--fs-md);
+  font-weight: 500;
+}
+
+.contact-panel {
+  position: relative;
+  padding: var(--sp-6);
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.contact-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+}
+.contact-panel .contact-form { margin-top: var(--sp-1); }
+
+@media (max-width: 560px) {
+  .contact-panel { padding: var(--sp-5); }
+  .contact-panel .btn { width: 100%; }
 }
 
 .contact-form {
@@ -1058,6 +1125,7 @@ a.shot:hover {
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1464,7 +1532,7 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; gap: var(--sp-6); }
-  .hero__media { max-width: 22rem; }
+  .hero__media { order: -1; max-width: 22rem; margin-inline: auto; }
   .snapshot { grid-template-columns: 1fr; }
   .cert-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1528,6 +1596,7 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 .badge-float.b1 { top: -18px; left: -60px; }
 .badge-float.b2 { top: -18px; right: -60px; animation-delay: 0.6s; }
 .badge-float.b3 { bottom: 40px; left: -72px; animation-delay: 1.2s; }
+.badge-float img { display: block; width: 20px; height: 20px; }
 
 @keyframes floaty {
   0%, 100% { transform: translateY(0); }
@@ -1656,6 +1725,9 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
   #cursor-ring, #cursor-dot { display: none; }
 }
 
+.ss-cursor,
+.ss-cursor * { cursor: none !important; }
+
 /* ==========================================================================
    Intro loader — ≤700ms, once per session, pointer-events: none so it can
    never block content; only shown when the head script opts in.
@@ -1675,6 +1747,7 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
   visibility: hidden;
   pointer-events: none;
 }
+html.show-loader { overflow: hidden; }
 .show-loader .loader {
   visibility: visible;
   animation: loaderShow 0.7s ease both;
@@ -1682,10 +1755,12 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 .loader__mark {
   width: 44px;
   height: 44px;
-  border: 2px solid var(--cyan);
-  border-radius: 4px;
-  transform: rotate(45deg);
   animation: loaderMark 0.7s var(--ease-spring) both;
+}
+.loader__mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .loader__text {
   font-family: var(--font-head);
@@ -1711,13 +1786,46 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
   100% { opacity: 0; }
 }
 @keyframes loaderMark {
-  0% { transform: rotate(45deg) scale(0.6); opacity: 0; }
-  30% { transform: rotate(45deg) scale(1); opacity: 1; }
-  100% { transform: rotate(45deg) scale(1); opacity: 1; }
+  0% { transform: scale(0.6); opacity: 0; }
+  30% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 @keyframes loaderBar {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+
+/* Coming Soon — incomplete certificates: stamped ribbon, hazard stripes and
+   dimmed art so "not issued yet" reads at a glance instead of as a tag. */
+.cert-frame--soon img {
+  opacity: 0.5;
+  filter: grayscale(0.4) blur(1.5px);
+}
+.cert-frame--soon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(0, 207, 255, 0.07) 12px 24px);
+}
+.cert-frame--soon::after {
+  content: "COMING SOON";
+  position: absolute;
+  top: 14px;
+  right: -36px;
+  z-index: 2;
+  transform: rotate(45deg);
+  padding: 5px 42px;
+  background: var(--deep);
+  border-block: 1px solid rgba(0, 207, 255, 0.55);
+  color: var(--cyan);
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -1733,9 +1841,9 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 .footer-status {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin-top: 18px;
-  padding: 7px 14px;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+  padding: var(--sp-2) var(--sp-3);
   font-size: 12.5px;
   font-weight: 500;
   color: var(--t1);
@@ -1770,8 +1878,14 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
    Responsive additions for the ported pieces
    ========================================================================== */
 
+@media (max-width: 1100px) {
+  .badge-float.b1 { left: -16px; }
+  .badge-float.b2 { right: -16px; }
+  .badge-float.b3 { left: -24px; }
+}
+
 @media (max-width: 860px) {
-  .hero { padding: 96px 0 64px; }
+  .hero { padding: 96px 0 64px; min-height: auto; }
   .badge-float.b1 { left: -8px; }
   .badge-float.b2 { right: -8px; }
   .badge-float.b3 { left: -8px; bottom: 24px; }
@@ -1835,4 +1949,18 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
   }
 
   .badge-float, .caret, .pulse-dot::after { transform: none; }
+}
+
+/* Busy state — the owner is not taking new projects: honest, calm, no pulse. */
+.footer-status--busy .pulse-dot { background: var(--t3); animation: none; }
+.footer-status--busy .pulse-dot::after { display: none; }
+
+/* Forced colors (Windows High Contrast): clip-text gradients render invisible
+   there — fall back to the system text colour. */
+@media (forced-colors: active) {
+  #hero-heading {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
 }

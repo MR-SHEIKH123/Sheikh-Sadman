@@ -4,7 +4,7 @@
     Sample project pages are deliberately NOT listed here: they carry
     data-sample markers and are excluded from search with meta noindex.
     When the real projects replace them, add one <url> each, e.g.:
-      <url><loc>https://sheikh-sadman.vercel.app/projects/bloom-wellness-studio.html</loc></url>
+      <url><loc>https://sheikh-sadman.vercel.app/projects/bloom-wellness-studio</loc></url>
     The 404 page is excluded too — it is a noindex error page.
   -->
   <url>
@@ -14,45 +14,57 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sheikh-sadman.vercel.app/projects.html</loc>
+    <loc>https://sheikh-sadman.vercel.app/projects</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sheikh-sadman.vercel.app/education.html</loc>
+    <loc>https://sheikh-sadman.vercel.app/education</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sheikh-sadman.vercel.app/courses.html</loc>
+    <loc>https://sheikh-sadman.vercel.app/courses</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sheikh-sadman.vercel.app/certificates.html</loc>
+    <loc>https://sheikh-sadman.vercel.app/certificates</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sheikh-sadman.vercel.app/about.html</loc>
+    <loc>https://sheikh-sadman.vercel.app/about</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sheikh-sadman.vercel.app/resume.html</loc>
+    <loc>https://sheikh-sadman.vercel.app/resume</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sheikh-sadman.vercel.app/contact.html</loc>
+    <loc>https://sheikh-sadman.vercel.app/contact</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sheikh-sadman.vercel.app/privacy</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sheikh-sadman.vercel.app/terms</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

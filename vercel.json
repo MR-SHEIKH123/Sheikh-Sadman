@@ -1,0 +1,43 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-53A43DVXC+BrneJXgWDX4KvHTvDLqbIfX0k3EOIKQ0Y=' 'sha256-rVlxzsVdSrsrWZNIppHSt2Yq4iNh3P7ipCtkjOCf1Es=' 'sha256-cwr39DDPDBj5u+UiLUZPcRRAnz1S+m2P+k6WsiRfVhI=' 'sha256-JH3WNgy/bEQReGMJHsmp/vGq/m5/1rm9dE04fdtnuhM=' 'sha256-voSmmm4TKFrqkAfMiFKOrqGQ35G1lDwrumfed6r5dHk=' 'sha256-lwPynWWGXpGEce/p9TriqBXkXDo/myvp5pbyUHH3FCo=' 'sha256-NLFqaseIwcurCrUDA1DViiwtV9T5e1jDJtoImsqRhvs=' 'sha256-IyLX4UXCz6JpROqV0AQ6MfTI52cJokO26jjLLdA3s9Y=' 'sha256-KHdYmolYUNlJ/v5OYVOyldJxZVZRA8M/gMPg8yl3PhI=' 'sha256-D6JhXtkWSjFKDpfLjoYIGXEoedJPiK5+bt+BdhVZDxE=' 'sha256-1iERBQhp+ChUXLYqruXdFBYSLzSZxVwk1I67aEAifa8=' 'sha256-psmUymZrd69GHAKWqEyl8t4u81+fiLw8jJ9D6sg3f38=' 'sha256-OJX8Enml+Sy0DtYjosXFZkiuqdIiMNiLRcO1Wrx4paM=' 'sha256-YP/J+q1V/85rKg8QUYaaw/NbAz2sYYbXzlaztxo6MRo=' 'sha256-0X0i2dKbfjsMeUVNdEWFp7pnUeiWJrbWIwh8ViYAYu4=' 'sha256-DciXZ+qLqci+7uBVlCN6oQkfHgu420nuPdJCHMRcMiw=' 'sha256-fxSGG/lejVc2vcKjIWDXnoM6vPf4SzA3YyX/hTpFyuw='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=(), accelerometer=(), gyroscope=(), magnetometer=(), serial=(), bluetooth=(), hid=(), screen-wake-lock=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "0"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    }
+  ]
+}
