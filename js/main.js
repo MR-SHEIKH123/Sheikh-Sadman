@@ -573,7 +573,7 @@
 
       // Honeypot: real people leave this empty. Pretend success, send nothing.
       if (honeypot && honeypot.value) {
-        show("ok", "Thanks — your message has been sent.", false);
+        show("ok", "Thanks, your message has been sent.", false);
         form.reset();
         return;
       }
@@ -586,13 +586,13 @@
       })
         .then(function (response) {
           if (!response.ok) throw new Error("bad status");
-          show("ok", "Thanks — your message has been sent. I usually reply within 24 hours.", false);
+          show("ok", "Thanks, your message has been sent.", false);
           form.reset();
         })
         .catch(function () {
           show(
             "error",
-            "That didn’t go through — the form endpoint isn’t set up yet. Email me instead:",
+            "That didn’t go through. The form isn’t connected yet, so email me instead:",
             true
           );
         });
