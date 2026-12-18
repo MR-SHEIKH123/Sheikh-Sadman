@@ -19,6 +19,7 @@
   --t3: #6f8aab;     /* secondary text, ~5.4:1 on --deep */
   --gold: #f0a500;   /* ratings only */
   --green: #00e87a;  /* status dot only */
+  --chip: #e8f4fd;   /* hero tech chips: light plate so the official brand-colour logos read */
 
   /* --- Typography --- */
   --font-head: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -1599,7 +1600,7 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--surf);
+  background: var(--chip);
   border: 1px solid var(--bdr);
   border-radius: 10px;
   padding: 9px 14px;
