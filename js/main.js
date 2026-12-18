@@ -435,7 +435,7 @@
           items: document.querySelectorAll(selector),
           groups: [],
           search: null,
-          empty: document.querySelector("[data-filter-empty]")
+          empty: null
         };
       }
       return sets[selector];
@@ -475,6 +475,9 @@
       if (!buttons.length) return;
       var set = setFor(selector);
       if (!set.items.length) return;
+      if (!set.empty) {
+        set.empty = (group.closest("section") || document).querySelector("[data-filter-empty]");
+      }
 
       var current = "all";
       buttons.forEach(function (button) {
@@ -500,6 +503,9 @@
       if (!selector) return;
       var set = setFor(selector);
       if (!set.items.length) return;
+      if (!set.empty) {
+        set.empty = (input.closest("section") || document).querySelector("[data-filter-empty]");
+      }
       set.search = input;
       input.addEventListener("input", function () { apply(set); });
     });

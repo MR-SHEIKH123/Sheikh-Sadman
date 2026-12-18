@@ -39,5 +39,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/certificates",
+      "destination": "/courses",
+      "permanent": true
+    },
+    {
+      "source": "/certificates.html",
+      "destination": "/courses",
+      "permanent": true
+    }
   ]
 }

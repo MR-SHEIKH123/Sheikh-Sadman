@@ -968,7 +968,7 @@ a.shot:hover {
 
 .contact-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: var(--sp-4);
   margin: 0;
   padding: 0;
@@ -979,8 +979,8 @@ a.shot:hover {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--sp-1);
-  padding: var(--sp-4) var(--sp-5);
+  gap: var(--sp-2);
+  padding: var(--sp-5) var(--sp-6);
   color: var(--t1);
   text-decoration: none;
   background: var(--surf);
@@ -1006,8 +1006,16 @@ a.shot:hover {
 
 .contact-link__value {
   color: var(--t1);
-  font-size: var(--fs-md);
-  font-weight: 500;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+.contact-link__value span {
+  display: inline-block;
+  transition: transform var(--dur) var(--ease-out);
+}
+.contact-link:hover .contact-link__value span { transform: translateX(4px); }
+@media (min-width: 768px) {
+  .contact-cards .contact-link--hl { grid-column: span 2; }
 }
 
 .contact-panel {
@@ -1354,7 +1362,17 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
   overflow: hidden;
   border-top: 1px solid var(--bdr);
   background: var(--base);
-  padding-block: var(--sp-7);
+  padding-block: var(--sp-8);
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+  opacity: 0.55;
 }
 
 /* Old footer line: a gradient sweep along the top edge (transform only). */
@@ -1378,9 +1396,9 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: var(--sp-5);
+  gap: var(--sp-6);
 }
 
 .site-footer nav ul {
@@ -1795,13 +1813,113 @@ html.show-loader { overflow: hidden; }
   to { transform: scaleX(1); }
 }
 
-/* Coming Soon — incomplete certificates: stamped ribbon, hazard stripes and
+/* ==========================================================================
+   Legal pages (Privacy, Terms): sticky contents rail, numbered sections,
+   and explicit paragraph rhythm (the global reset zeroes all margins).
+   ========================================================================== */
+.legal-layout {
+  display: grid;
+  gap: var(--sp-6);
+}
+@media (min-width: 960px) {
+  .legal-layout {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sp-7);
+  }
+}
+.legal-toc {
+  border: 1px solid var(--bdr);
+  background: var(--surf);
+  border-radius: var(--r-md);
+  padding: var(--sp-5);
+}
+@media (min-width: 960px) {
+  .legal-toc { position: sticky; top: var(--sp-5); }
+}
+.legal-toc__title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: var(--sp-3);
+}
+.legal-toc ol {
+  list-style: none;
+  display: grid;
+  gap: var(--sp-2);
+  counter-reset: toc;
+}
+.legal-toc li {
+  counter-increment: toc;
+  display: flex;
+  gap: var(--sp-3);
+  align-items: baseline;
+}
+.legal-toc li::before {
+  content: counter(toc, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+.legal-toc a {
+  color: var(--t2);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+}
+.legal-toc a:hover { color: var(--t1); }
+.legal-body { counter-reset: legal-sec; min-width: 0; }
+.legal-body h2 {
+  counter-increment: legal-sec;
+  margin-top: var(--sp-7);
+}
+.legal-body h2:first-of-type { margin-top: 0; }
+.legal-body h2::before {
+  content: counter(legal-sec, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  margin-bottom: var(--sp-2);
+}
+.legal-body > p + p,
+.legal-body > ul + p,
+.legal-body > p + ul { margin-top: var(--sp-4); }
+.legal-body > ul {
+  margin-top: var(--sp-3);
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--sp-2);
+}
+.legal-body > ul > li { list-style: disc; }
+.legal-body code {
+  font-family: var(--font-code);
+  font-size: 0.9em;
+  color: var(--t1);
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+@media print {
+  .legal-toc { display: none; }
+}
+
+/* Coming Soon stamp — placeholder certificates and projects: ribbon, hazard stripes and
    dimmed art so "not issued yet" reads at a glance instead of as a tag. */
-.cert-frame--soon img {
+.stamp-soon {
+  position: relative;
+  overflow: hidden;
+}
+.stamp-soon img {
   opacity: 0.5;
   filter: grayscale(0.4) blur(1.5px);
 }
-.cert-frame--soon::before {
+.stamp-soon::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1809,7 +1927,7 @@ html.show-loader { overflow: hidden; }
   pointer-events: none;
   background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(0, 207, 255, 0.07) 12px 24px);
 }
-.cert-frame--soon::after {
+.stamp-soon::after {
   content: "COMING SOON";
   position: absolute;
   top: 14px;
@@ -1829,7 +1947,7 @@ html.show-loader { overflow: hidden; }
 }
 
 /* ==========================================================================
-   Footer status pill + pulse (ported from footer.php .footer-status)
+   Footer brand + tagline (the status pill was removed by owner request)
    ========================================================================== */
 
 .footer-brand {
@@ -1837,41 +1955,11 @@ html.show-loader { overflow: hidden; }
   flex-direction: column;
   align-items: flex-start;
 }
-
-.footer-status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  margin-top: var(--sp-4);
-  padding: var(--sp-2) var(--sp-3);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--t1);
-  font-family: var(--font-code);
-  background: rgba(0, 232, 122, 0.06);
-  border: 1px solid rgba(0, 232, 122, 0.28);
-  border-radius: 100px;
-}
-
-.pulse-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green);
-  flex-shrink: 0;
-}
-.pulse-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--green);
-  animation: pulse 1.8s ease-out infinite;
-}
-@keyframes pulse {
-  0% { transform: scale(1); opacity: 0.7; }
-  100% { transform: scale(3.2); opacity: 0; }
+.footer-tagline {
+  margin-top: var(--sp-3);
+  color: var(--t2);
+  font-size: var(--fs-sm);
+  max-width: 30ch;
 }
 
 /* ==========================================================================
@@ -1918,7 +2006,6 @@ html.show-loader { overflow: hidden; }
   .badge-float,
   .hero .dot-grid,
   .hero-glow,
-  .footer-status { display: none !important; }
 }
 
 /* ==========================================================================
@@ -1948,12 +2035,10 @@ html.show-loader { overflow: hidden; }
     animation: none;
   }
 
-  .badge-float, .caret, .pulse-dot::after { transform: none; }
+  .badge-float, .caret { transform: none; }
 }
 
 /* Busy state — the owner is not taking new projects: honest, calm, no pulse. */
-.footer-status--busy .pulse-dot { background: var(--t3); animation: none; }
-.footer-status--busy .pulse-dot::after { display: none; }
 
 /* Forced colors (Windows High Contrast): clip-text gradients render invisible
    there — fall back to the system text colour. */

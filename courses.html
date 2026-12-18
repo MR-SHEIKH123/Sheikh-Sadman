@@ -80,7 +80,6 @@
           <li><a href="/projects">Projects</a></li>
           <li><a href="/education">Education</a></li>
           <li><a href="/courses" aria-current="page">Courses</a></li>
-          <li><a href="/certificates">Certificates</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
@@ -185,7 +184,7 @@
             </div>
             <div class="course__side">
               <span class="tag tag--completed"><span class="tag-dot" aria-hidden="true"></span>Completed</span>
-              <a class="cert-frame course__cert" data-sample href="/certificates#cert-wordpress-development">
+              <a class="cert-frame course__cert" data-sample href="/courses#cert-wordpress-development">
                 <img src="/assets/certificates/wordpress-development.jpg" alt="Certificate for WordPress Development (placeholder)" width="1600" height="1200" loading="lazy">
               </a>
             </div>
@@ -214,7 +213,7 @@
             </div>
             <div class="course__side">
               <span class="tag"><span class="tag-dot" aria-hidden="true"></span>In progress</span>
-              <a class="cert-frame cert-frame--soon course__cert" data-sample href="/certificates#cert-full-stack-web-development">
+              <a class="cert-frame stamp-soon course__cert" data-sample href="/courses#cert-full-stack-web-development">
                 <img src="/assets/certificates/full-stack-web-development.jpg" alt="Certificate for Full-Stack Web Development (placeholder)" width="1600" height="1200" loading="lazy">
               </a>
             </div>
@@ -239,7 +238,7 @@
             </div>
             <div class="course__side">
               <span class="tag tag--completed"><span class="tag-dot" aria-hidden="true"></span>Completed</span>
-              <a class="cert-frame course__cert" data-sample href="/certificates#cert-introduction-to-data-analysis">
+              <a class="cert-frame course__cert" data-sample href="/courses#cert-introduction-to-data-analysis">
                 <img src="/assets/certificates/introduction-to-data-analysis.jpg" alt="Certificate for Introduction to Data Analysis (placeholder)" width="1600" height="1200" loading="lazy">
               </a>
             </div>
@@ -264,7 +263,7 @@
             </div>
             <div class="course__side">
               <span class="tag tag--completed"><span class="tag-dot" aria-hidden="true"></span>Completed</span>
-              <a class="cert-frame course__cert" data-sample href="/certificates#cert-academic-writing">
+              <a class="cert-frame course__cert" data-sample href="/courses#cert-academic-writing">
                 <img src="/assets/certificates/academic-writing.jpg" alt="Certificate for Academic Writing (placeholder)" width="1600" height="1200" loading="lazy">
               </a>
             </div>
@@ -289,7 +288,7 @@
             </div>
             <div class="course__side">
               <span class="tag"><span class="tag-dot" aria-hidden="true"></span>Planned</span>
-              <a class="cert-frame cert-frame--soon course__cert" data-sample href="/certificates#cert-mos-excel">
+              <a class="cert-frame stamp-soon course__cert" data-sample href="/courses#cert-mos-excel">
                 <img src="/assets/certificates/spreadsheet-fundamentals.jpg" alt="Certificate for MOS Excel (placeholder)" width="1600" height="1200" loading="lazy">
               </a>
             </div>
@@ -314,7 +313,7 @@
             </div>
             <div class="course__side">
               <span class="tag"><span class="tag-dot" aria-hidden="true"></span>Planned</span>
-              <a class="cert-frame cert-frame--soon course__cert" data-sample href="/certificates#cert-ielts">
+              <a class="cert-frame stamp-soon course__cert" data-sample href="/courses#cert-ielts">
                 <img src="/assets/certificates/public-speaking.jpg" alt="Certificate for IELTS (placeholder)" width="1600" height="1200" loading="lazy">
               </a>
             </div>
@@ -325,6 +324,155 @@
 
         <!-- Shown by JS only when filters or search match nothing. -->
         <p class="filter-empty" data-filter-empty hidden>No courses match that yet &mdash; try another status or topic, or clear the search.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="certificates-heading">
+      <div class="container">
+        <div class="section-head reveal">
+                    <div>
+            <p class="kicker">FOR VERIFICATION</p>
+            <h2 id="certificates-heading">Certificates</h2>
+          </div>
+          <p class="section-sub">Filter by issuer and year.</p>
+        </div>
+        <p class="reveal">One certificate per course, kept here so it can be checked. The images are placeholders until the real files arrive.</p>
+        <div class="filters" data-filter-group data-filter-key="issuer" data-filter-items=".cert-strip li" role="group" aria-label="Filter certificates by issuer">
+          <button type="button" class="filter-btn" data-filter-value="all" aria-pressed="true">All issuers</button>
+          <button type="button" class="filter-btn" data-filter-value="Dhaka IT Institute" aria-pressed="false">Dhaka IT Institute</button>
+          <button type="button" class="filter-btn" data-filter-value="Self-directed" aria-pressed="false">Self-directed</button>
+          <button type="button" class="filter-btn" data-filter-value="Sample Provider" aria-pressed="false">Sample Provider</button>
+        </div>
+
+        <div class="filters" data-filter-group data-filter-key="year" data-filter-items=".cert-strip li" role="group" aria-label="Filter certificates by year">
+          <button type="button" class="filter-btn" data-filter-value="all" aria-pressed="true">All years</button>
+          <button type="button" class="filter-btn" data-filter-value="2027" aria-pressed="false">2027</button>
+          <button type="button" class="filter-btn" data-filter-value="2025" aria-pressed="false">2025</button>
+          <button type="button" class="filter-btn" data-filter-value="2024" aria-pressed="false">2024</button>
+        </div>
+
+        <ul class="cert-strip cert-strip--3 reveal">
+
+          <!-- ITEM START: certificate -->
+          <li id="cert-wordpress-development" data-issuer="Dhaka IT Institute" data-year="2025" data-sample>
+            <figure class="cert-figure">
+              <a class="cert-frame" data-lightbox href="/assets/certificates/wordpress-development.jpg" data-lightbox-caption="WordPress Development — Dhaka IT Institute (placeholder)">
+                <img src="/assets/certificates/wordpress-development.jpg" alt="Placeholder certificate: WordPress Development, Dhaka IT Institute" width="1600" height="1200" loading="lazy">
+              </a>
+              <figcaption class="cert-figure__caption">
+                <span class="cert-figure__title">WordPress Development</span>
+                <span class="cert-figure__issuer">Dhaka IT Institute</span>
+                <span class="cert-figure__meta">June 2025</span>
+                <!-- TODO: credential ID unknown — uncomment when the owner confirms:
+                <span class="cert-figure__meta cert-figure__id">Credential ID: …</span>
+                -->
+                <!-- To add PDF / verify links when the files exist, uncomment and fill:
+                <a href="/assets/certificates/wordpress-development.pdf">Download PDF</a>
+                <a href="https://…">Verify</a>
+                -->
+                <a class="link-more" href="/courses#course-wordpress-development">Back to the course</a>
+              </figcaption>
+            </figure>
+          </li>
+          <!-- ITEM END -->
+
+          <!-- ITEM START: certificate -->
+          <li id="cert-full-stack-web-development" data-issuer="Self-directed" data-year="2025" data-sample>
+            <figure class="cert-figure">
+              <a class="cert-frame stamp-soon" data-lightbox href="/assets/certificates/full-stack-web-development.jpg" data-lightbox-caption="Full-Stack Web Development — Self-directed (placeholder)">
+                <img src="/assets/certificates/full-stack-web-development.jpg" alt="Placeholder certificate: Full-Stack Web Development, self-directed" width="1600" height="1200" loading="lazy">
+              </a>
+              <figcaption class="cert-figure__caption">
+                <span class="cert-figure__title">Full-Stack Web Development</span>
+                <span class="cert-figure__issuer">Self-directed</span>
+                <!-- TODO: date unknown until the course finishes — uncomment when known:
+                <span class="cert-figure__meta">…</span>
+                -->
+                <!-- TODO: credential ID unknown — uncomment when the owner confirms:
+                <span class="cert-figure__meta cert-figure__id">Credential ID: …</span>
+                -->
+                <a class="link-more" href="/courses#course-full-stack-web-development">Back to the course</a>
+              </figcaption>
+            </figure>
+          </li>
+          <!-- ITEM END -->
+
+          <!-- ITEM START: certificate -->
+          <li id="cert-introduction-to-data-analysis" data-issuer="Sample Provider" data-year="2025" data-sample>
+            <figure class="cert-figure">
+              <a class="cert-frame" data-lightbox href="/assets/certificates/introduction-to-data-analysis.jpg" data-lightbox-caption="Introduction to Data Analysis — Sample Provider (placeholder)">
+                <img src="/assets/certificates/introduction-to-data-analysis.jpg" alt="Placeholder certificate: Introduction to Data Analysis, Sample Provider" width="1600" height="1200" loading="lazy">
+              </a>
+              <figcaption class="cert-figure__caption">
+                <span class="cert-figure__title">Introduction to Data Analysis</span>
+                <span class="cert-figure__issuer">Sample Provider</span>
+                <span class="cert-figure__meta">March 2025</span>
+                <span class="cert-figure__meta cert-figure__id">Credential ID: SAMPLE-0001</span>
+                <a class="link-more" href="/courses#course-introduction-to-data-analysis">Back to the course</a>
+              </figcaption>
+            </figure>
+          </li>
+          <!-- ITEM END -->
+
+          <!-- ITEM START: certificate -->
+          <li id="cert-academic-writing" data-issuer="Sample Provider" data-year="2024" data-sample>
+            <figure class="cert-figure">
+              <a class="cert-frame" data-lightbox href="/assets/certificates/academic-writing.jpg" data-lightbox-caption="Academic Writing — Sample Provider (placeholder)">
+                <img src="/assets/certificates/academic-writing.jpg" alt="Placeholder certificate: Academic Writing, Sample Provider" width="1600" height="1200" loading="lazy">
+              </a>
+              <figcaption class="cert-figure__caption">
+                <span class="cert-figure__title">Academic Writing</span>
+                <span class="cert-figure__issuer">Sample Provider</span>
+                <span class="cert-figure__meta">November 2024</span>
+                <span class="cert-figure__meta cert-figure__id">Credential ID: SAMPLE-0002</span>
+                <a class="link-more" href="/courses#course-academic-writing">Back to the course</a>
+              </figcaption>
+            </figure>
+          </li>
+          <!-- ITEM END -->
+
+          <!-- ITEM START: certificate -->
+          <li id="cert-mos-excel" data-issuer="Sample Provider" data-year="2027" data-sample>
+            <figure class="cert-figure">
+              <a class="cert-frame stamp-soon" data-lightbox href="/assets/certificates/spreadsheet-fundamentals.jpg" data-lightbox-caption="MOS Excel — Sample Provider (placeholder)">
+                <img src="/assets/certificates/spreadsheet-fundamentals.jpg" alt="Placeholder certificate: MOS Excel, Sample Provider" width="1600" height="1200" loading="lazy">
+              </a>
+              <figcaption class="cert-figure__caption">
+                <span class="cert-figure__title">MOS Excel</span>
+                <span class="cert-figure__issuer">Sample Provider</span>
+                <!-- TODO: no date while the course is in progress — uncomment when completed:
+                <span class="cert-figure__meta">…</span>
+                -->
+                <span class="cert-figure__meta cert-figure__id">Credential ID: SAMPLE-0003</span>
+                <a class="link-more" href="/courses#course-mos-excel">Back to the course</a>
+              </figcaption>
+            </figure>
+          </li>
+          <!-- ITEM END -->
+
+          <!-- ITEM START: certificate -->
+          <li id="cert-ielts" data-issuer="Sample Provider" data-year="2027" data-sample>
+            <figure class="cert-figure">
+              <a class="cert-frame stamp-soon" data-lightbox href="/assets/certificates/public-speaking.jpg" data-lightbox-caption="IELTS — Sample Provider (placeholder)">
+                <img src="/assets/certificates/public-speaking.jpg" alt="Placeholder certificate: IELTS, Sample Provider" width="1600" height="1200" loading="lazy">
+              </a>
+              <figcaption class="cert-figure__caption">
+                <span class="cert-figure__title">IELTS</span>
+                <span class="cert-figure__issuer">Sample Provider</span>
+                <!-- TODO: planned course — no date yet; uncomment when completed:
+                <span class="cert-figure__meta">…</span>
+                -->
+                <span class="cert-figure__meta cert-figure__id">Credential ID: SAMPLE-0004</span>
+                <a class="link-more" href="/courses#course-ielts">Back to the course</a>
+              </figcaption>
+            </figure>
+          </li>
+          <!-- ITEM END -->
+
+        </ul>
+
+        <!-- Shown by JS only when a filter combination matches nothing. -->
+        <p class="filter-empty" data-filter-empty hidden>Nothing in that combination &mdash; try another year or issuer.</p>
       </div>
     </section>
 
@@ -349,7 +497,7 @@
           <text x="72" y="44" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="1">SADMAN</text>
         </svg>
       </a>
-        <span class="footer-status footer-status--busy"><span class="pulse-dot" aria-hidden="true"></span>Not available for new projects</span>
+        <p class="footer-tagline">Web developer in Dhaka, Bangladesh.</p>
       </div>
       <nav aria-label="Footer">
         <ul>
@@ -357,7 +505,6 @@
           <li><a href="/projects">Projects</a></li>
           <li><a href="/education">Education</a></li>
           <li><a href="/courses" aria-current="page">Courses</a></li>
-          <li><a href="/certificates">Certificates</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
         
@@ -385,6 +532,22 @@
       <p class="copyright">&copy; 2026 Sheikh Sadman</p>
     </div>
   </footer>
+
+  <!-- Lightbox dialog: opened by a[data-lightbox]; without JS the links open the image itself. -->
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Certificate viewer">
+    <div class="lightbox__bar">
+      <button type="button" class="lightbox__close" data-lightbox-close>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        <span class="vh">Close</span>
+      </button>
+    </div>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="/assets/certificates/wordpress-development.jpg" alt="" width="1600" height="1200" loading="lazy">
+      <figcaption class="lightbox__caption">
+        <span data-lightbox-text></span>
+      </figcaption>
+    </figure>
+  </dialog>
 
   <script src="/js/main.js" defer></script>
 </body>
