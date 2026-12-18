@@ -1682,6 +1682,53 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 }
 
 /* ==========================================================================
+   Custom cursor — ring + dot follow the native pointer; the native cursor
+   is never hidden. Fine pointers only (JS injects, coarse never sees it).
+   (ported from #cursor-ring/#cursor-dot; grow/shrink via scale, not size)
+   ========================================================================== */
+
+#cursor-ring,
+#cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0;
+  will-change: transform;
+}
+#cursor-ring { width: 38px; height: 38px; }
+#cursor-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(0, 207, 255, 0.55);
+  border-radius: 50%;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+#cursor-ring.grow::before { transform: scale(1.42); opacity: 0.9; }
+#cursor-ring.shrink::before { transform: scale(0.63); }
+#cursor-ring.cursor-hidden,
+#cursor-dot.cursor-hidden { opacity: 0; }
+#cursor-ring { transition: opacity 0.25s ease; }
+#cursor-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--cyan);
+  border-radius: 50%;
+  transition: opacity 0.25s ease;
+}
+#cursor-ring.is-on,
+#cursor-dot.is-on { opacity: 1; }
+
+@media (pointer: coarse) {
+  #cursor-ring, #cursor-dot { display: none; }
+}
+
+.ss-cursor,
+.ss-cursor * { cursor: none !important; }
+
+/* ==========================================================================
    Intro loader — ≤700ms, once per session, pointer-events: none so it can
    never block content; only shown when the head script opts in.
    ========================================================================== */
@@ -1700,6 +1747,7 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
   visibility: hidden;
   pointer-events: none;
 }
+html.show-loader { overflow: hidden; }
 .show-loader .loader {
   visibility: visible;
   animation: loaderShow 0.7s ease both;
@@ -1743,6 +1791,39 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 @keyframes loaderBar {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+
+/* Coming Soon — incomplete certificates: stamped ribbon, hazard stripes and
+   dimmed art so "not issued yet" reads at a glance instead of as a tag. */
+.cert-frame--soon img {
+  opacity: 0.5;
+  filter: grayscale(0.4) blur(1.5px);
+}
+.cert-frame--soon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(0, 207, 255, 0.07) 12px 24px);
+}
+.cert-frame--soon::after {
+  content: "COMING SOON";
+  position: absolute;
+  top: 14px;
+  right: -36px;
+  z-index: 2;
+  transform: rotate(45deg);
+  padding: 5px 42px;
+  background: var(--deep);
+  border-block: 1px solid rgba(0, 207, 255, 0.55);
+  color: var(--cyan);
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -1827,6 +1908,8 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 
   .loader,
   .show-loader .loader,
+  #cursor-ring,
+  #cursor-dot,
   #scroll-progress-track,
   #scroll-progress,
   .stats,
@@ -1851,7 +1934,7 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .loader, .show-loader .loader { display: none !important; }
-  .e404-canvas { display: none !important; }
+  #cursor-ring, #cursor-dot, .e404-canvas { display: none !important; }
 
   .e404-digit::before,
   .e404-digit::after { display: none; }

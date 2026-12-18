@@ -282,6 +282,82 @@
     els.forEach(function (el) { observer.observe(el); });
   }
 
+/* --- Custom cursor: ring lerps, dot is instant, native pointer stays ---
+     Fine pointers only; injected, so coarse pointers and JS-off visitors
+     never see it. The native cursor is never hidden. --------------------- */
+  function initCursor() {
+    if (reduceMotion) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    var ring = document.createElement("div");
+    ring.id = "cursor-ring";
+    ring.setAttribute("aria-hidden", "true");
+    var dot = document.createElement("div");
+    dot.id = "cursor-dot";
+    dot.setAttribute("aria-hidden", "true");
+    document.body.appendChild(ring);
+    document.body.appendChild(dot);
+    document.documentElement.classList.add("ss-cursor");
+
+    var mouseX = window.innerWidth / 2;
+    var mouseY = window.innerHeight / 2;
+    var ringX = mouseX;
+    var ringY = mouseY;
+    var seen = false;
+
+    function ringStep() {
+      ringX += (mouseX - ringX) * 0.1;
+      ringY += (mouseY - ringY) * 0.1;
+      ring.style.transform =
+        "translate(" + ringX + "px," + ringY + "px) translate(-50%,-50%)";
+      return true; // persistent while the page is visible
+    }
+
+    document.addEventListener(
+      "mousemove",
+      function (event) {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+        dot.style.transform =
+          "translate(" + mouseX + "px," + mouseY + "px) translate(-50%,-50%)";
+        if (!seen) {
+          seen = true;
+          ring.classList.add("is-on");
+          dot.classList.add("is-on");
+        }
+        addFrame(ringStep);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mouseleave", function () {
+      ring.classList.add("cursor-hidden");
+      dot.classList.add("cursor-hidden");
+    });
+    document.addEventListener("mouseenter", function () {
+      ring.classList.remove("cursor-hidden");
+      dot.classList.remove("cursor-hidden");
+    });
+
+    var growSelector =
+      "a, button, .card, .btn, .filter-btn, input, textarea, select, summary, .shot, .cert-frame, .contact-link";
+    var textSelector = "p, h1, h2, h3, h4, h5, h6, li, span, td, dd, dt";
+    document.addEventListener("mouseover", function (event) {
+      var target = event.target;
+      if (!target || typeof target.closest !== "function") return;
+      if (target.closest(growSelector)) {
+        ring.classList.add("grow");
+        ring.classList.remove("shrink");
+      } else if (target.closest(textSelector)) {
+        ring.classList.add("shrink");
+        ring.classList.remove("grow");
+      } else {
+        ring.classList.remove("grow");
+        ring.classList.remove("shrink");
+      }
+    });
+  }
+
   /* --- Mobile menu: button[aria-expanded] toggles nav visibility --------- */
   function initMenu() {
     var toggle = document.querySelector("[data-menu-toggle]");
@@ -600,6 +676,7 @@
   /* --- Boot --------------------------------------------------------------- */
   function init() {
     initProgress();
+    initCursor();
     initMenu();
     initHeader();
     initReveal();
