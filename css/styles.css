@@ -1755,10 +1755,12 @@ html.show-loader { overflow: hidden; }
 .loader__mark {
   width: 44px;
   height: 44px;
-  border: 2px solid var(--cyan);
-  border-radius: 4px;
-  transform: rotate(45deg);
   animation: loaderMark 0.7s var(--ease-spring) both;
+}
+.loader__mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .loader__text {
   font-family: var(--font-head);
@@ -1784,9 +1786,9 @@ html.show-loader { overflow: hidden; }
   100% { opacity: 0; }
 }
 @keyframes loaderMark {
-  0% { transform: rotate(45deg) scale(0.6); opacity: 0; }
-  30% { transform: rotate(45deg) scale(1); opacity: 1; }
-  100% { transform: rotate(45deg) scale(1); opacity: 1; }
+  0% { transform: scale(0.6); opacity: 0; }
+  30% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 @keyframes loaderBar {
   from { transform: scaleX(0); }
