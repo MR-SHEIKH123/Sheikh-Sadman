@@ -158,6 +158,13 @@
           <h2 class="panel-title" id="form-heading">Send a message</h2>
           <p class="panel-sub">Name, email, message &mdash; all three required.</p>
           <form class="contact-form" action="https://api.web3forms.com/submit" method="post" data-contact-form>
+            <!-- Web3Forms access key: publishable by design. Submit-only — it can
+                 create messages in the owner's inbox, never read, list or delete
+                 them, and it unlocks nothing else. Abuse window = spam to that
+                 inbox; guarded by the _honey honeypot, the 5s JS throttle,
+                 CSP form-action (submissions can only go to Web3Forms) and
+                 Web3Forms' own filtering. Rotate it in the dashboard if it is
+                 ever abused (then redeploy). -->
             <input type="hidden" name="access_key" value="6153ed2a-d47e-4bda-9163-7e08050ff8ff">
             <!-- JS-off: Web3Forms redirects back here with ?sent=1 (JS reveals the confirmation). -->
             <input type="hidden" name="redirect" value="https://sheikh-sadman.vercel.app/contact?sent=1">

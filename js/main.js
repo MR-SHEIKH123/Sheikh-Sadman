@@ -580,8 +580,17 @@
     // Clear a stale message once the visitor edits again.
     form.addEventListener("input", hide);
 
+    var lastSentAt = 0;
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+
+      // Throttle: one attempt per 5s — blunt guard against spam floods
+      // and double-clicks. Server-side spam filtering still happens at
+      // Web3Forms (honeypot _honey + their own filters).
+      var now = Date.now();
+      if (now - lastSentAt < 5000) return;
+      lastSentAt = now;
 
       // Honeypot: real people leave this empty. Pretend success, send nothing.
       if (honeypot && honeypot.value) {
