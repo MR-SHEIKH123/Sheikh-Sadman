@@ -29,6 +29,7 @@ This site is published at `https://sheikh-sadman.vercel.app`.
 | `assets/tech/python.svg` | Python logo chip floating by the Home portrait | any size (SVG) | real — official brand-colour logo (Devicon, MIT) |
 | `assets/tech/java.svg` | Java logo chip floating by the Home portrait | any size (SVG) | real — official brand-colour logo (Devicon, MIT) |
 | `assets/tech/mysql.svg` | MySQL logo chip floating by the Home portrait | any size (SVG) | real — official brand-colour logo (Devicon, MIT) |
+| `assets/flags/{en,bn,hi,ar,es,pt,fr,id,ru}.svg` | Language-switcher flags in the header | rendered 20×15 | flag-icons (MIT), ISO 4×3 artwork |
 | `assets/certificates/wordpress-development.jpg` | WordPress Development certificate (Dhaka IT Institute) | 1600 × 1200 | dummy |
 | `assets/certificates/full-stack-web-development.jpg` | Full-Stack Web Development certificate | 1600 × 1200 | dummy |
 | `assets/certificates/introduction-to-data-analysis.jpg` | Introduction to Data Analysis certificate | 1600 × 1200 | dummy |

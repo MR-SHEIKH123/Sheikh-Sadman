@@ -72,18 +72,22 @@
           <li><a href="/contact">Contact</a></li>
         </ul>
               <div class="lang-switch" data-lang-switch hidden>
-          <label class="vh" for="lang-select">Language</label>
-          <select class="lang-select" id="lang-select" data-lang-select>
-            <option value="en">English</option>
-            <option value="bn">বাংলা</option>
-            <option value="hi">हिन्दी</option>
-            <option value="ar">العربية</option>
-            <option value="es">Español</option>
-            <option value="pt">Portugu&ecirc;s</option>
-            <option value="fr">Fran&ccedil;ais</option>
-            <option value="id">Bahasa Indonesia</option>
-            <option value="ru">Русский</option>
-          </select>
+          <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+            <img class="lang-flag" data-lang-flag src="/assets/flags/en.svg" alt="" width="20" height="15">
+            <span class="lang-name" data-lang-name>English</span>
+            <span class="lang-caret" aria-hidden="true"></span>
+          </button>
+          <ul class="lang-menu" data-lang-menu role="listbox" aria-label="Language" hidden>
+            <li class="lang-opt" role="option" aria-selected="true" data-lang="en" tabindex="-1"><img class="lang-flag" src="/assets/flags/en.svg" alt="" width="20" height="15"><span>English</span></li>
+            <li class="lang-opt" role="option" aria-selected="false" data-lang="bn" tabindex="-1"><img class="lang-flag" src="/assets/flags/bn.svg" alt="" width="20" height="15"><span>বাংলা</span></li>
+            <li class="lang-opt" role="option" aria-selected="false" data-lang="hi" tabindex="-1"><img class="lang-flag" src="/assets/flags/hi.svg" alt="" width="20" height="15"><span>हिन्दी</span></li>
+            <li class="lang-opt" role="option" aria-selected="false" data-lang="ar" tabindex="-1"><img class="lang-flag" src="/assets/flags/ar.svg" alt="" width="20" height="15"><span>العربية</span></li>
+            <li class="lang-opt" role="option" aria-selected="false" data-lang="es" tabindex="-1"><img class="lang-flag" src="/assets/flags/es.svg" alt="" width="20" height="15"><span>Español</span></li>
+            <li class="lang-opt" role="option" aria-selected="false" data-lang="pt" tabindex="-1"><img class="lang-flag" src="/assets/flags/pt.svg" alt="" width="20" height="15"><span>Portugu&ecirc;s</span></li>
+            <li class="lang-opt" role="option" aria-selected="false" data-lang="fr" tabindex="-1"><img class="lang-flag" src="/assets/flags/fr.svg" alt="" width="20" height="15"><span>Fran&ccedil;ais</span></li>
+            <li class="lang-opt" role="option" aria-selected="false" data-lang="id" tabindex="-1"><img class="lang-flag" src="/assets/flags/id.svg" alt="" width="20" height="15"><span>Bahasa Indonesia</span></li>
+            <li class="lang-opt" role="option" aria-selected="false" data-lang="ru" tabindex="-1"><img class="lang-flag" src="/assets/flags/ru.svg" alt="" width="20" height="15"><span>Русский</span></li>
+          </ul>
         </div>
       </nav>
     </div>

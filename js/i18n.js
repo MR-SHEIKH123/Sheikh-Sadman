@@ -12,6 +12,14 @@
   var ORDER = ["en", "bn", "hi", "ar", "es", "pt", "fr", "id", "ru"];
   var RTL = { ar: true };
 
+  /* endonyms shown on the button (language names never translate) */
+  var LANG_NAME = {
+    en: "English", bn: "বাংলা", hi: "हिन्दी", ar: "العربية", es: "Español",
+    pt: "Português", fr: "Français", id: "Bahasa Indonesia", ru: "Русский"
+  };
+  var langBtn = null;
+  var langMenu = null;
+
   /* ---------- dictionaries ------------------------------------------- */
   var DICT = {
     bn: {
@@ -486,7 +494,23 @@
     } else {
       document.documentElement.style.setProperty("--i18n-sample", '"' + t("Sample") + '"');
     }
+    syncSwitcher();
     started = true;
+  }
+
+  function syncSwitcher() {
+    if (!langBtn) return;
+    var flag = langBtn.querySelector("[data-lang-flag]");
+    var name = langBtn.querySelector("[data-lang-name]");
+    if (flag) flag.setAttribute("src", "/assets/flags/" + current + ".svg");
+    if (name) name.textContent = LANG_NAME[current] || current;
+    if (!langMenu) return;
+    Array.prototype.forEach.call(langMenu.querySelectorAll("[data-lang]"), function (opt) {
+      var code = opt.getAttribute("data-lang");
+      var enabled = code === "en" || !!DICT[code];
+      opt.setAttribute("aria-disabled", enabled ? "false" : "true");
+      opt.setAttribute("aria-selected", code === current ? "true" : "false");
+    });
   }
 
   function setLanguage(lang) {
@@ -501,14 +525,68 @@
   function init() {
     Array.prototype.forEach.call(roots(), snap);
 
-    var sel = document.querySelector("[data-lang-select]");
-    if (sel) {
-      Array.prototype.forEach.call(sel.options, function (opt) {
-        /* enable a language only once its dictionary exists */
-        opt.disabled = opt.value !== "en" && !DICT[opt.value];
+    langBtn = document.querySelector("[data-lang-btn]");
+    langMenu = document.querySelector("[data-lang-menu]");
+    if (langBtn && langMenu) {
+      function openMenu() {
+        langMenu.hidden = false;
+        langBtn.setAttribute("aria-expanded", "true");
+        var target =
+          langMenu.querySelector('[aria-selected="true"]') || langMenu.firstElementChild;
+        if (target) target.focus();
+      }
+      function closeMenu(refocus) {
+        langMenu.hidden = true;
+        langBtn.setAttribute("aria-expanded", "false");
+        if (refocus) langBtn.focus();
+      }
+      langBtn.addEventListener("click", function () {
+        if (langMenu.hidden) openMenu();
+        else closeMenu(false);
       });
-      sel.addEventListener("change", function () {
-        setLanguage(sel.value);
+      langMenu.addEventListener("click", function (e) {
+        var opt = e.target.closest ? e.target.closest("[data-lang]") : null;
+        if (!opt || opt.getAttribute("aria-disabled") === "true") return;
+        setLanguage(opt.getAttribute("data-lang"));
+        closeMenu(true);
+      });
+      langMenu.addEventListener("keydown", function (e) {
+        var opts = Array.prototype.slice.call(
+          langMenu.querySelectorAll('[data-lang]:not([aria-disabled="true"])')
+        );
+        var i = opts.indexOf(document.activeElement);
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          opts[Math.min(i + 1, opts.length - 1)].focus();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          opts[Math.max(i - 1, 0)].focus();
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          if (opts[0]) opts[0].focus();
+        } else if (e.key === "End") {
+          e.preventDefault();
+          if (opts[opts.length - 1]) opts[opts.length - 1].focus();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          closeMenu(true);
+        } else if (e.key === "Tab") {
+          closeMenu(false);
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          var el = document.activeElement;
+          if (el && el.getAttribute("aria-disabled") !== "true") {
+            setLanguage(el.getAttribute("data-lang"));
+            closeMenu(true);
+          }
+        }
+      });
+      document.addEventListener("click", function (e) {
+        if (langMenu.hidden) return;
+        if (!langMenu.contains(e.target) && !langBtn.contains(e.target)) closeMenu(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !langMenu.hidden) closeMenu(true);
       });
     }
 
