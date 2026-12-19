@@ -189,7 +189,7 @@ a { color: var(--cyan); text-underline-offset: 0.2em; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  text-align: left;
+  text-align: start;
   gap: var(--sp-3);
   margin-bottom: var(--sp-6);
 }
@@ -271,6 +271,25 @@ a { color: var(--cyan); text-underline-offset: 0.2em; }
   padding: 0;
   list-style: none;
 }
+
+/* Language switcher — rides in the nav row on desktop and drops into the
+   mobile drawer under the links. Hidden until JS reveals it: switching
+   language needs the i18n runtime anyway. */
+.site-nav { display: flex; align-items: center; gap: var(--sp-3); }
+.lang-switch { display: flex; align-items: center; }
+.lang-select {
+  background: var(--surf);
+  color: var(--t1);
+  border: 1px solid var(--bdr);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: var(--fs-sm);
+  color-scheme: dark;
+  cursor: pointer;
+}
+.lang-select:hover { background: var(--lift); }
+.lang-select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
 .site-nav a {
   display: inline-flex;
@@ -509,7 +528,7 @@ a.card:hover::before { opacity: 1; }
   font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.06em;
-  text-align: left;
+  text-align: start;
   text-transform: uppercase;
   color: var(--t3);
 }
@@ -759,8 +778,8 @@ a.card:hover::before { opacity: 1; }
 
 .note {
   margin-top: var(--sp-4);
-  padding-left: var(--sp-4);
-  border-left: 2px solid var(--bdr);
+  padding-inline-start: var(--sp-4);
+  border-inline-start: 2px solid var(--bdr);
 }
 
 .project-head { position: relative; }
@@ -1474,10 +1493,10 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
    ========================================================================== */
 
 [data-sample]::after {
-  content: "Sample";
+  content: var(--i18n-sample, "Sample");
   position: absolute;
   bottom: var(--sp-3);
-  right: var(--sp-3);
+  inset-inline-end: var(--sp-3);
   z-index: 1;
   padding: 0.15em 0.6em;
   background: var(--deep);
@@ -1580,7 +1599,7 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
 .hero-glow {
   position: absolute;
   top: -140px;
-  left: -120px;
+  inset-inline-start: -120px;
   width: 700px;
   height: 700px;
   background: radial-gradient(circle, rgba(0, 207, 255, 0.055) 0%, transparent 60%);
@@ -1591,7 +1610,7 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
   top: auto;
   left: auto;
   bottom: -180px;
-  right: -140px;
+  inset-inline-end: -140px;
   background: radial-gradient(circle, rgba(108, 99, 255, 0.05) 0%, transparent 60%);
 }
 
@@ -1613,9 +1632,9 @@ dialog.lightbox::backdrop { background: color-mix(in srgb, var(--deep) 82%, tran
   z-index: 3;
   animation: floaty 4s ease-in-out infinite;
 }
-.badge-float.b1 { top: -18px; left: -60px; }
-.badge-float.b2 { top: -18px; right: -60px; animation-delay: 0.6s; }
-.badge-float.b3 { bottom: 40px; left: -72px; animation-delay: 1.2s; }
+.badge-float.b1 { top: -18px; inset-inline-start: -60px; }
+.badge-float.b2 { top: -18px; inset-inline-end: -60px; animation-delay: 0.6s; }
+.badge-float.b3 { bottom: 40px; inset-inline-start: -72px; animation-delay: 1.2s; }
 .badge-float img { display: block; width: 28px; height: 28px; }
 
 @keyframes floaty {
@@ -1893,7 +1912,7 @@ html.show-loader { overflow: hidden; }
 .legal-body > p + ul { margin-top: var(--sp-4); }
 .legal-body > ul {
   margin-top: var(--sp-3);
-  padding-left: 1.25rem;
+  padding-inline-start: 1.25rem;
   display: grid;
   gap: var(--sp-2);
 }
@@ -1933,7 +1952,7 @@ html.show-loader { overflow: hidden; }
   content: "COMING SOON";
   position: absolute;
   top: 14px;
-  right: -36px;
+  inset-inline-end: -36px;
   z-index: 2;
   transform: rotate(45deg);
   padding: 5px 42px;
@@ -1969,16 +1988,16 @@ html.show-loader { overflow: hidden; }
    ========================================================================== */
 
 @media (max-width: 1100px) {
-  .badge-float.b1 { left: -16px; }
-  .badge-float.b2 { right: -16px; }
-  .badge-float.b3 { left: -24px; }
+  .badge-float.b1 { inset-inline-start: -16px; }
+  .badge-float.b2 { inset-inline-end: -16px; }
+  .badge-float.b3 { inset-inline-start: -24px; }
 }
 
 @media (max-width: 860px) {
   .hero { padding: 96px 0 64px; min-height: auto; }
-  .badge-float.b1 { left: -8px; }
-  .badge-float.b2 { right: -8px; }
-  .badge-float.b3 { left: -8px; bottom: 24px; }
+  .badge-float.b1 { inset-inline-start: -8px; }
+  .badge-float.b2 { inset-inline-end: -8px; }
+  .badge-float.b3 { inset-inline-start: -8px; bottom: 24px; }
 }
 
 @media (max-width: 560px) {

@@ -173,11 +173,23 @@
     var brackets = host.querySelectorAll("[data-bracket]");
     if (!typed) return;
 
-    var roles = (host.getAttribute("data-roles") || "Student,Developer,[NEW_FOCUS]")
-      .split(",")
-      .map(function (role) { return role.trim(); })
-      .filter(function (role) { return role.length > 0; });
+    function getRoles() {
+      return (host.getAttribute("data-roles") || "Student,Developer,[NEW_FOCUS]")
+        .split(",")
+        .map(function (role) { return role.trim(); })
+        .filter(function (role) { return role.length > 0; });
+    }
+    var roles = getRoles();
     if (roles.length < 2) return;
+    document.addEventListener("ss:langchange", function () {
+      var next = getRoles();
+      if (next.length >= 2) {
+        roles = next;
+        roleIndex = 0;
+        charIndex = 0;
+        deleting = false;
+      }
+    });
 
     var roleIndex = 0;
     var charIndex = 0;
@@ -521,23 +533,28 @@
     var items = document.querySelectorAll(selector);
     if (!items.length) return;
 
-    var order = ["completed", "in-progress", "planned"];
-    var labels = {
-      completed: "completed",
-      "in-progress": "in progress",
-      planned: "coming soon"
-    };
-    var counts = {};
-    items.forEach(function (item) {
-      var status = item.getAttribute("data-status");
-      counts[status] = (counts[status] || 0) + 1;
-    });
-    var parts = order
-      .filter(function (status) { return counts[status]; })
-      .map(function (status) { return counts[status] + " " + labels[status]; });
-    if (!parts.length) return;
-    el.textContent = parts.join(", ");
-    el.hidden = false;
+    var T = window.SS_T || function (s) { return s; };
+    function render() {
+      var order = ["completed", "in-progress", "planned"];
+      var labels = {
+        completed: "{n} completed",
+        "in-progress": "{n} in progress",
+        planned: "{n} coming soon"
+      };
+      var counts = {};
+      items.forEach(function (item) {
+        var status = item.getAttribute("data-status");
+        counts[status] = (counts[status] || 0) + 1;
+      });
+      var parts = order
+        .filter(function (status) { return counts[status]; })
+        .map(function (status) { return T(labels[status]).replace("{n}", counts[status]); });
+      if (!parts.length) return;
+      el.textContent = parts.join(", ");
+      el.hidden = false;
+    }
+    render();
+    document.addEventListener("ss:langchange", render);
   }
 
   /* --- Contact form: validate, trap honeypots, POST without leaving ------ */
@@ -548,10 +565,11 @@
     var status = form.querySelector("[data-form-status]");
     var honeypot = form.querySelector("[data-honeypot]");
     var endpoint = form.getAttribute("action");
+    var T = window.SS_T || function (s) { return s; };
 
     // JS-off submits natively and Web3Forms redirects back with ?sent=1.
     if (/[?&]sent=1\b/.test(window.location.search)) {
-      show("ok", "Thanks, your message has been sent.", false);
+      show("ok", T("Thanks, your message has been sent."), false);
       window.history.replaceState({}, "", window.location.pathname);
     }
 
@@ -594,12 +612,12 @@
 
       // Honeypot: real people leave this empty. Pretend success, send nothing.
       if (honeypot && honeypot.value) {
-        show("ok", "Thanks, your message has been sent.", false);
+        show("ok", T("Thanks, your message has been sent."), false);
         form.reset();
         return;
       }
 
-      show("", "Sending…", false);
+      show("", T("Sending…"), false);
       fetch(endpoint, {
         method: "POST",
         body: new FormData(form),
@@ -607,13 +625,13 @@
       })
         .then(function (response) {
           if (!response.ok) throw new Error("bad status");
-          show("ok", "Thanks, your message has been sent.", false);
+          show("ok", T("Thanks, your message has been sent."), false);
           form.reset();
         })
         .catch(function () {
           show(
             "error",
-            "That didn’t go through — email me instead:",
+            T("That didn’t go through — email me instead:"),
             true
           );
         });
